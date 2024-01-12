@@ -17,7 +17,7 @@
 
 ## 3. Registration OAuth2 client
 
-- New url: <https://api-gateway.kb.cz/client-registration-ui/v1/saml/>
+- New url: <https://api-gateway.kb.cz/client-registration-ui/v1/saml/register>
 
 ## 4. Authenticate your requests via the new Oauth2 v2 API
 
