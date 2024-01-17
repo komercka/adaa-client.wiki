@@ -27,3 +27,5 @@ The client can do this in Mojebanka or Mojebanka Business:
 - Account for this client is not configured as selected
 
 ## Unique id transactions
+
+- use the accountServicer attribute as a unique payment identifier. This will provide you with a connection in the payment lifecycle

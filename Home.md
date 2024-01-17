@@ -6,30 +6,25 @@ The Account Direct Access API (ADAA) service provides secure access to informati
 - Bank account balance
 - Information about transaction history is provided in connection with current accounts of a client of Komerční banka.
 
-more details is on website [Direct Account Access API](https://www.kb.cz/cs/kbapi/sluzby-kb-api/primy-pristup-k-uctu)
+You can find more details on the [Direct Account Access API](https://www.kb.cz/cs/kbapi/sluzby-kb-api/primy-pristup-k-uctu)
 
 ## Enviroments
 
-- For testing requests we recommend the application [Postman](https://www.postman.com)
+For testing and debugging your requests we recommend to use the [Postman](https://www.postman.com) app.
+We have prepared collections of example requests to use in Postman, download them from the links below.
 
 ### Sandbox
 
 - Postman [Sandbox](./postman/KB-API-Sandbox-API-Business-suite.postman_collection.json) collection
-- Register on [Sandbox API Portal](https://developers.kb.cz)
 
 ### Production
 
 - Postman [Production](./postman/KB-API-Production-API-Business-suite.postman_collection.json) collection
-- Register on [production API portal](https://developers.kb.cz)
 
 ## How to start
 
 - [swagger](https://github.com/komercka/adaa-client/blob/master/api/src/main/resources/openapi/adaa-api-v1.json)
 - [demo app](https://api.kb.cz/adaa-flow/)
-
-### Process
-
-![Process flow](./img/flow.min.png)
 
 ### Actors
 
@@ -37,57 +32,79 @@ more details is on website [Direct Account Access API](https://www.kb.cz/cs/kbap
 - Developer - Developer who create app
 - KB - Komercni banka
 
-### 1. Developer registers on [production API portal](https://developers.kb.cz)
+### Process
 
-- subcribe to API (Client Registration, OAuth2, Account direct access API)
-- create API key (apiKey) - [How create API key (apiKey)](https://developers.kb.cz/manual#apikey)
+![Process flow](./img/flow.min.png)
 
-</details>
+### 1. Register on KB API portal
 
-### 2. Developer registers your application in KB
+To use any of our API's you (the _Developer_) will need to be registred on our API portal. Though the API portal you will be able to subscribe to the API's you want to use and generate API keys.
+
+- Register on the [API Portal](https://developers.kb.cz)
+
+### 2. Create API keys for the API's you will be using
+
+- Subcribe to an API (Client Registration, OAuth2, Account direct access API)
+- create an API key for it (apiKey) - [How create API key (apiKey)](https://developers.kb.cz/manual#apikey)
+
+Each API needs its own API key. You can create multiple API keys for each API. You can also create multiple API keys for the same API.
+
+### 3. Register your application via the Client Registration API
+
+Create a Software statement for your application and register it via the Client Registration API. You will need to use the API key you created in the previous step.
 
 - [Software Statement](./Software-Statements) with qualified certificate issued by a trusted certification authority (I.CA, PostSignum)
 
-### 3. Developer calls [Application Registration OAuth2](./Application-Registration-OAuth2#request) in browser
+### 4. Construct a URL to the Application Registration endpoint and visit it in the _Client_'s browser
 
-- browser shows this [page](https://api.kb.cz/adaa-flow/disclaimer.html) and gives control to KB
+- Visit the constructed URL in the _Client_'s browser.
+- Browser redirects to _KB_ for an authorization of a _Client of KB_. ([example page](https://api.kb.cz/adaa-flow/disclaimer.html))
 
-### 4. Client KB works in Bank - Register app
+### 5. _Client of KB_ registers an app connection inside _KB_'s interface
 
-- Client KB continue to [login](https://api.kb.cz/adaa-flow/login.html) to bank
-- [Authorize app](https://api.kb.cz/adaa-flow/klic-aplikace.html)
-- Client KB [choose accounts](https://api.kb.cz/adaa-flow/vyber-uctu.html) to API
-- Bank transfer control back to app
+- _Client of KB_ continues to login to _KB_. ([example page](https://api.kb.cz/adaa-flow/login.html))
+- _Client of KB_ confirms authorization via an authorization app (KB Klíč). ([example page](https://api.kb.cz/adaa-flow/klic-aplikace.html))
+- _Client of KB_ chooses accounts to be authorized with the API. ([example page](https://api.kb.cz/adaa-flow/vyber-uctu.html))
+- _KB_ redirects back to a callback url provided in the software statement and that way transfers control back to the app.
 
-### 5. Developer processes the application registration information
+### 6. Decrypt the application registration information
 
-- [decrypt](./Application-Registration-OAuth2#decrypt-response)  on redirect_uri, you registered in [Software Statement](./Software-Statements#request), we give you link to decrypt client_id, client_secret, [application registration](./Application-Registration-OAuth2)
+You, the _Developer_, needs to process the information included in the callback URL.
 
-### 6. Developer calls - Authorization code [Tokens](./Tokens#authorization-code)
+- [Decrypt](./Application-Registration-OAuth2#decrypt-response) the parameters on the redirect_uri
+- obtain the `client_id`, `client_secret`, and other [application registration](./Application-Registration-OAuth2) information from the decrypted data.
 
-### 7. Client KB works in Bank - Confirm apps scopes
+You will need the `client_id`, `client_secret` in the next steps.
 
-- Client KB continue to [login](https://api.kb.cz/adaa-flow/login2.html) to bank
-- Client KB [confirms scopes](https://api.kb.cz/adaa-flow/klic-ucty.html)
-- Bank transfer control back to app
+### 7. Construct a URL to get the [Authorization code Token](./Tokens#authorization-code) and visit it in the _Client_'s browser
+Using the client_id obtained in the previous step, construct a URL to get the authorization code token.
 
-### 8. Developer processes authorization code
+- Construct a URL as described in the [Tokens - Authorization code wiki page](./Tokens#authorization-code).
+- Visit the constructed URL in the _Client_'s browser.
+- Browser redirects to _KB_ for an authorization of a _Client of KB_. 
 
-- [change authorization code](./Tokens#response-authorization-code) to refresh token and access token
+### 8. _Client of KB_ confirms app scopes inside _KB_'s interface
 
-### 9. Developer get - Accounts
+- _Client of KB_ continues to login to _KB_. ([example page](https://api.kb.cz/adaa-flow/login2.html))
+- _Client of KB_ confirms scopes ([example page]((https://api.kb.cz/adaa-flow/klic-ucty.html)))
+- _KB_ redirects back to a callback url provided in the request URL parameter and that way transfers control back to the app.
 
-- [Accounts](./Accounts) for  account id to next step
+### 9. Obtain Refresh token and Access Token using the Authorization code
 
-### Next endpoints
+- Get the Authorization code from the callback URL's parameters
+- Use the Authorization code , `client_id` and `client_secret` to get the [Refresh token and Access Token](./Tokens#response-authorization-code)
 
-5. [Account Balances](./Balances)
-6. [Transactions](./Transactions)
-7. [Notification of changes to your account (webhook)](./Notification)
-8. [Account Statements - PDF](./Statements-PDF)
+### 10. Call the ADAA API using the Access token provided
+
+- First, you will probably want to get the _Client_'s [Accounts](./Accounts) available. The `accountId` is needed for other endpoints.
+
+[Account Balances](./Balances) \
+[Transactions](./Transactions) \
+[Notification of changes to your account (webhook)](./Notification) \
+[Account Statements - PDF](./Statements-PDF)
 
 ## Recommendations for the user interface
 
-- support for flow registration of the application by the user (each user needs only 1 application)
-- support for token acquisition and renewal (once every 12 months or sooner)
-- our [demo app](https://api.kb.cz/adaa-flow/)
+- Make a flow to create an Application Registration by the user (step 4) - each user needs only 1 application
+- Make a flow for Refresh token acquisition and renewal (step 7) - once every 12 months or sooner. Refresh token is valid for 12 months.
+- Check out our [demo app](https://api.kb.cz/adaa-flow/)
