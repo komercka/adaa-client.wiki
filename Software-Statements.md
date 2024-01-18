@@ -16,7 +16,7 @@
 ## Request
 
 **Sandbox** `https://api-gateway.kb.cz/sandbox/client-registration/v2/software-statements` \
-**Production** `https://api-gateway.kb.cz/client-registration/v2/software-statements`
+**Production** `https://client-registration.api-gateway.kb.cz/v2/software-statements`
 
 > **Certificates in Postman** - [How to add certificate in Postman](https://learning.postman.com/docs/sending-requests/certificates/#adding-client-certificates)
 >
@@ -25,7 +25,7 @@
 <details id="curl-example"><summary>Client TLS Authentication Example - Curl</summary>
 
 ```js
-curl -v --cert-type P12 --cert cert.p12:password --location --request POST 'https://api-gateway.kb.cz/client-registration/v2/software-statements' \
+curl -v --cert-type P12 --cert cert.p12:password --location --request POST 'https://client-registration.api-gateway.kb.cz/v2/software-statements' \
 --header 'x-correlation-id: 42c0e667-0f5e-4900-9f5e-fd707e35ba75' \
 --header 'apiKey 3a7f779a-8cc1-364f-be2b-9ea161f63817' \
 --header 'Content-Type: application/json' \
