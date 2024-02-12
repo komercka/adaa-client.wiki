@@ -15,7 +15,7 @@ This step creates an App connection in _KB_ between the _Client of KB_ (your use
 
 To create the request you need the following:
 
-- Create your `encryptionKey` - An AES 256-bit key can be expressed as a hexadecimal string with 64 characters. It will require 44 characters encoded in base64.
+- Create your `encryptionKey` - An AES 256-bit key can be expressed as 32 bytes string (32 characters). After base64 encoding it is required 44 characters.
 - Create the json data to be sent
 - Convert json data to base64
 - Put the base64 encoded json data into the request's `registrationRequest` URL parameter and redirect your user (_Client of KB_) to the URL.
