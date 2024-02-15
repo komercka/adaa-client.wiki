@@ -12,6 +12,9 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts' \
 
 ### Response Accounts
 
+- We recommend saving the `accountId`.
+- It is not necessary to generate a new `accountId` every time /transaction or other endpoints are called again.
+
 ```json
 [
   {
