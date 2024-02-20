@@ -3,7 +3,9 @@
 ## Authorization code
 
 > Token validity
-> Code has validity only 2 minutes
+> - Code has validity only 2 minutes
+> - Tokens should always be requested by the same user (KB client) who performed the OAuth2 client registration. If the user is different, tokens will not be issued.
+
 
 ### Requests Authorization code
 
