@@ -1,5 +1,3 @@
-# Postup při zřízení kvalifikovaného certifikátu pro účely registrace software pro komunikaci s KB přes API
-
 https://www.ica.cz/produkty
 
 Vyberete kvalifikovaný certifikát pro e-podpis.
