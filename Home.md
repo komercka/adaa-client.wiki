@@ -53,7 +53,7 @@ Each API needs its own API key. You can create multiple API keys for each API. Y
 
 Create a Software statement for your application and register it via the Client Registration API. You will need to use the API key you created in the previous step.
 
-- [Software Statement](./Software-Statements) with qualified certificate issued by a trusted certification authority (I.CA, PostSignum). For more information about certificate see [How to get a I.CA qualified certificate.docx](https://github.com/komercka/adaa-client/files/14386578/How.to.get.a.I.CA.qualified.certificate.docx).
+- [Software Statement](./Software-Statements) with qualified certificate issued by a trusted certification authority (I.CA, PostSignum). For more information about certificate see [How to get a I.CA qualified certificate](https://github.com/komercka/adaa-client/files/14386578/How.to.get.a.I.CA.qualified.certificate.docx).
 
 ### 4. Construct a URL to the Application Registration endpoint and visit it in the _Client_'s browser
 
