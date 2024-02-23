@@ -34,51 +34,7 @@ We have prepared collections of example requests to use in Postman, download the
 
 ### Process
 
-```mermaid
-
-sequenceDiagram
-    participant Developer as Developer
-    participant API_Portal as API Portal
-    participant KB_Client as KB Client
-    participant App as Developer's App
-    participant Client_Registration_API as Client Registration API
-    participant Client_Browser as Client's Browser
-    participant KB_Interface as KB's Interface
-    participant OAuth2_API as OAuth2 API
-    participant Adaa_API as ADAA API
-
-    Developer->>+API_Portal: 1. Register on KB API portal
-    Developer->>+API_Portal: 2. Create API keys 
-    API_Portal-->>Developer: apiKey
-    Developer-->>Developer : Register qualified certificate
-    App->>Client_Registration_API: 3. Register application
-    Client_Registration_API-->>App: software statements (valid 12 months)
-    KB_Client->>App : Register App to KB
-    App->>Client_Browser: 4. Construct URL for App Registration
-    Client_Browser->>KB_Interface: Redirect to KB
-
-    KB_Interface->>KB_Client: 5.Client of KB registers app connection + Accounts selection
-    KB_Client-->>KB_Interface : Confirm connection + Accounts selection
-    KB_Interface->>Client_Browser: Redirect back with app registration info (to registrationBackUri)
-    Client_Browser-->>App : Send data encryptedData to registrationBackUri
-    App->>App: 6. Decrypt app registration info
-    KB_Client->>App : Connect app to KB
-    App->>Client_Browser: 7. Construct URL for Authorization code Token
-    Client_Browser->>KB_Interface: Visit URL for auth code
-    KB_Interface->>KB_Client: 8. Client of KB confirms app scopes inside KB's interface
-    KB_Client-->>KB_Interface : Confirm connection + Accounts selection    
-    KB_Interface->>Client_Browser: Redirect back with auth code 
-    Client_Browser-->>App : Send data auth_code to redirectUris   
-    App->>OAuth2_API: 9. Obtain Refresh token (grant_type=authorization_code)
-    OAuth2_API-->>App : refresh_token (valid 12 months)
-    App->>OAuth2_API: 9. Obtain Access token (grant_type=refresh_token)
-    OAuth2_API-->>App : access_token (valid 3 minutes)
-    App->>Adaa_API : 10. /accounts  using access_token
-    Adaa_API-->>App : List of accounts (accountId)
-    App->>App : Store accountId
-    App->>Adaa_API : 10. /balance  using access_token
-    
-```
+![Process flow](./img/flow.min.png)
 
 ### 1. Register on KB API portal
 
@@ -122,11 +78,12 @@ You, the _Developer_, needs to process the information included in the callback 
 You will need the `client_id`, `client_secret` in the next steps.
 
 ### 7. Construct a URL to get the [Authorization code Token](./Tokens#authorization-code) and visit it in the _Client_'s browser
+
 Using the client_id obtained in the previous step, construct a URL to get the authorization code token.
 
 - Construct a URL as described in the [Tokens - Authorization code wiki page](./Tokens#authorization-code).
 - Visit the constructed URL in the _Client_'s browser.
-- Browser redirects to _KB_ for an authorization of a _Client of KB_. 
+- Browser redirects to _KB_ for an authorization of a _Client of KB_.
 
 ### 8. _Client of KB_ confirms app scopes inside _KB_'s interface
 
