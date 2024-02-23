@@ -33,6 +33,7 @@ Zde jsou vzory dokumentů, které je nutné předložit: https://www.mujcertifik
 ### Získání certifikátu on-line
 Postup popsán na této stránce: https://www.ica.cz/on-line-ziskani-certifikatu.
 Klikněte na oranžový čtvereček „ získat certifikát online“.
+
 ![image](https://github.com/komercka/adaa-client/assets/153287884/f1826c5b-a624-48ce-af6f-627a4a265e33)
 ![image](https://github.com/komercka/adaa-client/assets/153287884/de59ab4f-8a37-40e4-a098-9eb41361ab3e)
 
