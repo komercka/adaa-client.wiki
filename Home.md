@@ -36,6 +36,46 @@ We have prepared collections of example requests to use in Postman, download the
 
 ![Process flow](./img/flow.min.png)
 
+<details><summary>Process overview</summary>
+
+```mermaid
+sequenceDiagram
+# participants
+    participant Developer as Developer
+    participant KB_Client as KB Client
+    participant App as Developer's App
+    participant Client_Browser as Client Browser
+    participant KB_Interface as KB's Interface
+    participant KB_API as KB API
+
+# flow
+    Developer-->>Developer : Register qualified certificate
+    App->>KB_API: 3. Register on KB API portal - client-registration/software-statements 
+    KB_API-->>App: software statements (valid 12 months)
+    KB_Client->>App : Register App to KB
+    App->>Client_Browser: 4. Construct URL for App Registration
+    Client_Browser->>KB_Interface: Redirect to KB
+    KB_Interface->>KB_Client:  5.Client of KB registers app connection + Accounts selection
+    KB_Client-->>KB_Interface : Confirm connection    
+    
+ 
+    KB_Interface->>Client_Browser: Redirect back with app registration info
+    Client_Browser-->>App : Send data encryptedData to registrationBackUri
+    App->>App: 6. Decrypt app registration info
+    KB_Client->>App : Connect app to KB
+    App->>Client_Browser: 7. Construct URL for Authorization code Token
+    Client_Browser->>KB_Interface: Visit URL for auth code
+    KB_Interface->>KB_Client: 8. Client of KB confirms app scopes inside KB's interface
+    KB_Client-->>KB_Interface : Confirm connection + Accounts selection    
+    KB_Interface->>Client_Browser: Redirect back with auth code 
+    Client_Browser-->>App : Send data auth_code to redirectUris   
+    App->>KB_API: 9. Obtain token 
+    KB_API-->>App : Tokens 
+    App->>KB_API : 10. /balance  using access_token
+```
+
+</details>
+
 <details><summary>Process v2</summary>
 
 ```mermaid
@@ -85,39 +125,39 @@ sequenceDiagram
 
 </details>
 
-### 1. Register on KB API portal
+#### 1. Register on KB API portal
 
 To use any of our API's you (the _Developer_) will need to be registred on our API portal. Though the API portal you will be able to subscribe to the API's you want to use and generate API keys.
 
 - Register on the [API Portal](https://developers.kb.cz)
 
-### 2. Create API keys for the API's you will be using
+#### 2. Create API keys for the API's you will be using
 
 - Subcribe to an API (Client Registration, OAuth2, Account direct access API)
 - create an API key for it (apiKey) - [How create API key (apiKey)](https://developers.kb.cz/manual#apikey)
 
 Each API needs its own API key. You can create multiple API keys for each API. You can also create multiple API keys for the same API.
 
-### 3. Register your application via the Client Registration API
+#### 3. Register your application via the Client Registration API
 
 Create a Software statement for your application and register it via the Client Registration API. You will need to use the API key you created in the previous step.
 
 - [Software Statement](./Software-Statements) with qualified certificate issued by a trusted certification authority (I.CA, PostSignum). For more information about certificate see [How to get a I.CA qualified certificate](https://github.com/komercka/adaa-client/wiki/How-to-get-a-I.CA-qualified-certificate).
 
-### 4. Construct a URL to the Application Registration endpoint and visit it in the _Client_'s browser
+#### 4. Construct a URL to the Application Registration endpoint and visit it in the _Client_'s browser
 
 - [Contruct a URL](./Application-Registration-OAuth2)
 - Visit the constructed URL in the _Client_'s browser.
 - Browser redirects to _KB_ for an authorization of a _Client of KB_. ([example page](https://api.kb.cz/adaa-flow/disclaimer.html))
 
-### 5. _Client of KB_ registers an app connection inside _KB_'s interface
+#### 5. _Client of KB_ registers an app connection inside _KB_'s interface
 
 - _Client of KB_ continues to login to _KB_. ([example page](https://api.kb.cz/adaa-flow/login.html))
 - _Client of KB_ confirms authorization via an authorization app (KB Klíč). ([example page](https://api.kb.cz/adaa-flow/klic-aplikace.html))
 - _Client of KB_ chooses accounts to be authorized with the API. ([example page](https://api.kb.cz/adaa-flow/vyber-uctu.html))
 - _KB_ redirects back to a callback url provided in the software statement and that way transfers control back to the app.
 
-### 6. Decrypt the application registration information
+#### 6. Decrypt the application registration information
 
 You, the _Developer_, needs to process the information included in the callback URL.
 
@@ -126,7 +166,7 @@ You, the _Developer_, needs to process the information included in the callback 
 
 You will need the `client_id`, `client_secret` in the next steps.
 
-### 7. Construct a URL to get the [Authorization code Token](./Tokens#authorization-code) and visit it in the _Client_'s browser
+#### 7. Construct a URL to get the [Authorization code Token](./Tokens#authorization-code) and visit it in the _Client_'s browser
 
 Using the client_id obtained in the previous step, construct a URL to get the authorization code token.
 
@@ -134,18 +174,18 @@ Using the client_id obtained in the previous step, construct a URL to get the au
 - Visit the constructed URL in the _Client_'s browser.
 - Browser redirects to _KB_ for an authorization of a _Client of KB_.
 
-### 8. _Client of KB_ confirms app scopes inside _KB_'s interface
+#### 8. _Client of KB_ confirms app scopes inside _KB_'s interface
 
 - _Client of KB_ continues to login to _KB_. ([example page](https://api.kb.cz/adaa-flow/login2.html))
 - _Client of KB_ confirms scopes ([example page]((https://api.kb.cz/adaa-flow/klic-ucty.html)))
 - _KB_ redirects back to a callback url provided in the request URL parameter and that way transfers control back to the app.
 
-### 9. Obtain Refresh token and Access Token using the Authorization code
+#### 9. Obtain Refresh token and Access Token using the Authorization code
 
 - Get the Authorization code from the callback URL's parameters
 - Use the Authorization code , `client_id` and `client_secret` to get the [Refresh token and Access Token](./Tokens#response-authorization-code)
 
-### 10. Call the ADAA API using the Access token provided
+#### 10. Call the ADAA API using the Access token provided
 
 - First, you will probably want to get the _Client_'s [Accounts](./Accounts) available. The `accountId` is needed for other endpoints.
 
