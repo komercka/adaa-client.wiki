@@ -40,8 +40,9 @@ We have prepared collections of example requests to use in Postman, download the
 
 ```mermaid
 sequenceDiagram
-#    participant Developer as Developer
-# participant API_Portal as API Portal
+# participants
+    participant Developer as Developer
+    participant API_Portal as API Portal
     participant KB_Client as KB Client
     participant App as Developer's App
     participant Client_Registration_API as Client Registration API
@@ -50,18 +51,16 @@ sequenceDiagram
     participant OAuth2_API as OAuth2 API
     participant Adaa_API as ADAA API
 
-#Developer->>+API_Portal: 1. Register on KB API portal
-#Developer->>+API_Portal: 2. Create API keys
-#API_Portal-->>Developer: apiKey
-
- Developer-->>Developer : Register qualified certificate
-
+# flow
+    Developer->>+API_Portal: 1. Register on KB API portal
+    Developer->>+API_Portal: 2. Create API keys
+    API_Portal-->>Developer: apiKey
+    Developer-->>Developer : Register qualified certificate
     App->>Client_Registration_API: 3. Register application
     Client_Registration_API-->>App: software statements (valid 12 months)
     KB_Client->>App : Register App to KB
     App->>Client_Browser: 4. Construct URL for App Registration
     Client_Browser->>KB_Interface: Redirect to KB
-
     KB_Interface->>KB_Client: 5.Client of KB registers app connection + Accounts selection
     KB_Client-->>KB_Interface : Confirm connection + Accounts selection
     KB_Interface->>Client_Browser: Redirect back with app registration info
