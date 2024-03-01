@@ -40,7 +40,6 @@ We have prepared collections of example requests to use in Postman, download the
 
 ```mermaid
 sequenceDiagram
-# participants
     participant Developer as Developer
     participant API_Portal as API Portal
     participant KB_Client as KB Client
@@ -50,7 +49,6 @@ sequenceDiagram
     participant KB_Interface as KB's Interface
     participant OAuth2_API as OAuth2 API
     participant Adaa_API as ADAA API
-# flow
     Developer->>+API_Portal: 1. Register on KB API portal
     Developer->>+API_Portal: 2. Create API keys
     API_Portal-->>Developer: apiKey
