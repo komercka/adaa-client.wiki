@@ -39,7 +39,6 @@ We have prepared collections of example requests to use in Postman, download the
 <details><summary>Process v2</summary>
 
 ![Process flow](./img/api-business-suite.svg)
-```
 
 </details>
 
