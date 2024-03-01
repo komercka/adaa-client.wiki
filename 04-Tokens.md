@@ -3,9 +3,9 @@
 ## Authorization code
 
 > Token validity
+>
 > - Code has validity only 2 minutes
 > - Tokens should always be requested by the same user (KB client) who performed the OAuth2 client registration. If the user is different, tokens will not be issued.
-
 
 ### Requests Authorization code
 
@@ -89,4 +89,4 @@ curl --location --request POST 'https://api-gateway.kb.cz/oauth2/v2/access_token
 
 ---
 
-[Continue to Accounts...](./Accounts)
+[Continue to Accounts...](./05-Accounts)

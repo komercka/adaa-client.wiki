@@ -47,4 +47,4 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts' \
 
 ---
 
-[Continue to Balances...](./Balances)
+[Continue to Balances...](./06-Balances)

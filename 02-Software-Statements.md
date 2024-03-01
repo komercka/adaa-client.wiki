@@ -9,9 +9,8 @@
 
 1) You own a Qualified certificate from one of the following CAs:
 >
-> - I.CA
+> - I.CA - [How to get a I.CA certificate](./certificates/How-to-get-a-I.CA-qualified-certificate)
 > - PostSignum
-
 
 ## Request
 
@@ -241,4 +240,4 @@ eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJLb21lcsSNbsOtIEJhbmthIGEucy4iLCJpYXQiOjE2NTU3MjY
 
 ---
 
-[Continue to Application Registration - OAuth2...](./Application-Registration-OAuth2)
+[Continue to Application Registration - OAuth2...](./03-Application-Registration-OAuth2)

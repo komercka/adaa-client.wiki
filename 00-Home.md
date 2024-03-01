@@ -55,23 +55,17 @@ sequenceDiagram
     KB_Client->>App : Register App to KB
     App->>Client_Browser: 4. Construct URL for App Registration
     Client_Browser->>KB_Interface: Redirect to KB
-    KB_Interface->>KB_Client:  5.Client of KB registers app connection + Accounts selection
-    KB_Client-->>KB_Interface : Confirm connection    
-    
- 
+    KB_Interface->>KB_Interface:  5.Client of KB registers app connection + Accounts selection
     KB_Interface->>Client_Browser: Redirect back with app registration info
-    Client_Browser-->>App : Send data encryptedData to registrationBackUri
     App->>App: 6. Decrypt app registration info
     KB_Client->>App : Connect app to KB
     App->>Client_Browser: 7. Construct URL for Authorization code Token
     Client_Browser->>KB_Interface: Visit URL for auth code
-    KB_Interface->>KB_Client: 8. Client of KB confirms app scopes inside KB's interface
-    KB_Client-->>KB_Interface : Confirm connection + Accounts selection    
+    KB_Interface->>KB_Interface: 8. Client of KB confirms app scopes inside KB's interface
     KB_Interface->>Client_Browser: Redirect back with auth code 
-    Client_Browser-->>App : Send data auth_code to redirectUris   
     App->>KB_API: 9. Obtain token 
     KB_API-->>App : Tokens 
-    App->>KB_API : 10. /balance  using access_token
+    App->>KB_API : 10. adaa/accounts  using access_token
 ```
 
 </details>
@@ -142,11 +136,11 @@ Each API needs its own API key. You can create multiple API keys for each API. Y
 
 Create a Software statement for your application and register it via the Client Registration API. You will need to use the API key you created in the previous step.
 
-- [Software Statement](./Software-Statements) with qualified certificate issued by a trusted certification authority (I.CA, PostSignum). For more information about certificate see [How to get a I.CA qualified certificate](https://github.com/komercka/adaa-client/wiki/How-to-get-a-I.CA-qualified-certificate).
+- [Software Statement](./02-Software-Statements) with qualified certificate issued by a trusted certification authority (I.CA, PostSignum). For more information about certificate see [How to get a I.CA qualified certificate](./certificates/How-to-get-a-I.CA-qualified-certificate).
 
 #### 4. Construct a URL to the Application Registration endpoint and visit it in the _Client_'s browser
 
-- [Contruct a URL](./Application-Registration-OAuth2)
+- [Contruct a URL](./03-Application-Registration-OAuth2)
 - Visit the constructed URL in the _Client_'s browser.
 - Browser redirects to _KB_ for an authorization of a _Client of KB_. ([example page](https://api.kb.cz/adaa-flow/disclaimer.html))
 
@@ -161,16 +155,16 @@ Create a Software statement for your application and register it via the Client 
 
 You, the _Developer_, needs to process the information included in the callback URL.
 
-- [Decrypt](./Application-Registration-OAuth2#decrypt-response) the parameters on the redirect_uri
-- obtain the `client_id`, `client_secret`, and other [application registration](./Application-Registration-OAuth2) information from the decrypted data.
+- [Decrypt](./03-Application-Registration-OAuth2#decrypt-response) the parameters on the redirect_uri
+- obtain the `client_id`, `client_secret`, and other [application registration](./03-Application-Registration-OAuth2) information from the decrypted data.
 
 You will need the `client_id`, `client_secret` in the next steps.
 
-#### 7. Construct a URL to get the [Authorization code Token](./Tokens#authorization-code) and visit it in the _Client_'s browser
+#### 7. Construct a URL to get the [Authorization code Token](./04-Tokens#authorization-code) and visit it in the _Client_'s browser
 
 Using the client_id obtained in the previous step, construct a URL to get the authorization code token.
 
-- Construct a URL as described in the [Tokens - Authorization code wiki page](./Tokens#authorization-code).
+- Construct a URL as described in the [Tokens - Authorization code wiki page](./04-Tokens#authorization-code).
 - Visit the constructed URL in the _Client_'s browser.
 - Browser redirects to _KB_ for an authorization of a _Client of KB_.
 
@@ -183,16 +177,16 @@ Using the client_id obtained in the previous step, construct a URL to get the au
 #### 9. Obtain Refresh token and Access Token using the Authorization code
 
 - Get the Authorization code from the callback URL's parameters
-- Use the Authorization code , `client_id` and `client_secret` to get the [Refresh token and Access Token](./Tokens#response-authorization-code)
+- Use the Authorization code , `client_id` and `client_secret` to get the [Refresh token and Access Token](./04-Tokens#response-authorization-code)
 
 #### 10. Call the ADAA API using the Access token provided
 
-- First, you will probably want to get the _Client_'s [Accounts](./Accounts) available. The `accountId` is needed for other endpoints.
+- First, you will probably want to get the _Client_'s [Accounts](./05-Accounts) available. The `accountId` is needed for other endpoints.
 
-[Account Balances](./Balances) \
-[Transactions](./Transactions) \
-[Notification of changes to your account (webhook)](./Notification) \
-[Account Statements - PDF](./Statements-PDF)
+[Account Balances](./06-Balances) \
+[Transactions](./07-Transactions) \
+[Notification of changes to your account (webhook)](./08-Notification) \
+[Account Statements - PDF](./09-Statements-PDF)
 
 ## Recommendations for the user interface
 

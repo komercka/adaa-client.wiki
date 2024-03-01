@@ -250,4 +250,4 @@ console.log(decrypted)
 
 ## Next step
 
-[Continue to Tokens...](./Tokens)
+[Continue to Tokens...](./04-Tokens)

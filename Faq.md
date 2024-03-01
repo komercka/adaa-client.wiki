@@ -2,7 +2,7 @@
 
 ## How prolong tokens?
 
-- after expiration refesh token, you can call [authirozation](./Tokens#authorization-code) to get new refresh token for next 12 months
+- after expiration refesh token, you can call [authirozation](./04-Tokens#authorization-code) to get new refresh token for next 12 months
 
 ## Where a user can add or change accounts for the API
 

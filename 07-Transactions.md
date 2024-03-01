@@ -7,7 +7,7 @@
 > **Limits**
 >
 > - time limit to start download next page is 10 sec
-> - limit for download is one per hour, if you want download more try [Continue to Notification...](./Notification)
+> - limit for download is one per hour, if you want download more try [Continue to Notification...](./08-Notification)
 
 ## Request
 
@@ -137,4 +137,4 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts/Zm9PTl
 
 ---
 
-[Continue to Notification...](./Notification)
+[Continue to Notification...](./07-Notification)
