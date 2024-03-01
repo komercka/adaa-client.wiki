@@ -1,6 +1,6 @@
 **https://www.ica.cz/certificate**
 
-## Obtaining a certificate is at the branch, or online.
+## Obtaining a certificate at the branch, or online.
 ![image](https://github.com/komercka/adaa-client/assets/153287884/3946935a-9c73-4456-9155-2c8c07ec2380)
 
 ### Obtaining a cert. at the branch
