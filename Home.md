@@ -36,40 +36,6 @@ We have prepared collections of example requests to use in Postman, download the
 
 ![Process flow](./img/flow.min.png)
 
-<details><summary>Process overview</summary>
-
-```mermaid
-sequenceDiagram
-# participants
-    participant Developer as Developer
-    participant KB_Client as KB Client
-    participant App as Developer's App
-    participant Client_Browser as Client Browser
-    participant KB_Interface as KB's Interface
-    participant KB_API as KB API
-
-# flow
-    Developer-->>Developer : Register qualified certificate
-    App->>KB_API: 3. Register on KB API portal - client-registration/software-statements 
-    KB_API-->>App: software statements (valid 12 months)
-    KB_Client->>App : Register App to KB
-    App->>Client_Browser: 4. Construct URL for App Registration
-    Client_Browser->>KB_Interface: Redirect to KB
-    KB_Interface->>KB_Interface:  5.Client of KB registers app connection + Accounts selection
-    KB_Interface->>Client_Browser: Redirect back with app registration info
-    App->>App: 6. Decrypt app registration info
-    KB_Client->>App : Connect app to KB
-    App->>Client_Browser: 7. Construct URL for Authorization code Token
-    Client_Browser->>KB_Interface: Visit URL for auth code
-    KB_Interface->>KB_Interface: 8. Client of KB confirms app scopes inside KB's interface
-    KB_Interface->>Client_Browser: Redirect back with auth code 
-    App->>KB_API: 9. Obtain token 
-    KB_API-->>App : Tokens 
-    App->>KB_API : 10. adaa/accounts  using access_token
-```
-
-</details>
-
 <details><summary>Process v2</summary>
 
 ```mermaid
@@ -84,7 +50,6 @@ sequenceDiagram
     participant KB_Interface as KB's Interface
     participant OAuth2_API as OAuth2 API
     participant Adaa_API as ADAA API
-
 # flow
     Developer->>+API_Portal: 1. Register on KB API portal
     Developer->>+API_Portal: 2. Create API keys
