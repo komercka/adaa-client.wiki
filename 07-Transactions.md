@@ -61,7 +61,7 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts/Zm9PTl
         // Currency of payment, CurrencyCode ISO 4517
       },
       "bookingDate": "2021-02-23",
-      //
+      // Date of booking payments by bank in format ISODate
       "valueDate": "2021-02-23",
       // Due date/currencies payments in format ISODate, i.e. YYYY-MM-DD
       "instructed": {
