@@ -25,38 +25,79 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts/Zm9PTl
   "content": [
     {
       "lastUpdated": "2022-06-16T11:10:00.336259Z",
+      // date and time when you download from API
+      
       "accountType": "KB",
+      // type of account, currently only KB
+      
       "entryReference": "120-20210222 T02AR0H7AB803",
+      // Payment identification number assigned by the bank.
+      // Not unique, please use references.accountServicer
+      
       "iban": "CZ0301000001158830140287",
+      // IBAN of the account from which the data is downloaded
+
       "creditDebitIndicator": "CREDIT",
+      // An indication of whether it is a debit payment or a credit payment on the account. 
+      // Allowed values:
+      //  - DEBIT: Debit transactions humiliating balance given account.
+      //  - CREDIT: Credit transactions increasing the balance of a given account.
+
       "transactionType": "DOMESTIC",
+      // DOMESTIC, FOREIGN, FEE, CASH, OTHER
+
       "bankTransactionCode": {
         "code": "10000107000",
+        // codebook : https://mojebanka.kb.cz/file/cs/format_xml_vypis_ciselnik_trn.pdf
+
         "issuer": "CBA"
+        // currently only CBA
       },
       "amount": {
         "value": 4000.0,
+        // Payment amount in the currency of the account
+
         "currency": "CZK"
+        // Currency of payment, CurrencyCode ISO 4517
       },
       "bookingDate": "2021-02-23",
+      //
       "valueDate": "2021-02-23",
+      // Due date/currencies payments in format ISODate, i.e. YYYY-MM-DD
       "instructed": {
         "value": 4000.0,
+        // Original amount  of the payment that was requested by the client transfer.
+
         "currency": "CZK"
+        // Original the currency of the payment that was requested by the client transfer, CurrencyCode ISO 4517
       },
       "status": "BOOK",
+      // Item status (written off or credited payments) on account from the bank's perspective.
+      // Allowed values:
+      // - BOOK: posted items
+      // - PDNG: blocked items
+
       "counterParty": {
         "iban": "CZ2962106701002201598706",
-        "name": "KATERINA SONTAKOVA",
+        // Beneficiary's account number in international format IBAN account numbers.
+        "name": "KATERINA NOVAKOVA",
+        // Name of the counterparty
         "accountNo": "6701002201598706",
+        // Counterparty account number
         "bankBic": "BREXCZPPXXX",
+        // BIC of the counterparty bank
         "bankCode": "6210"
+        // Counterparty bank code
       },
       "references": {
         "accountServicer": "311892adb7f2b601",
+        // Bank unique references associated with the payment,
+
         "receiver": "PLATBA"
+        // Message to recipients
       },
       "additionalTransactionInformation": "Ach deposit"
+      // Not relevant yet
     },
     {
       "lastUpdated": "2022-06-16T11:10:00.336282Z",
