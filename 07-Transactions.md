@@ -2,7 +2,11 @@
 
 - returns data normally for up to 2 years
 - if you don't fill in the fromDate and toDate parameters, the transaction history is returned only for 90 days from today.
-- use the accountServicer attribute as a unique payment identifier. This will provide you with a connection in the payment lifecycle
+
+> [!IMPORTANT]  
+>
+> - Pairing transactions in the state `PDNG` -> `BOOK` can be done using the `references.accountServicer` attribute. It is the same for both transaction statuses.
+> - use the accountServicer attribute as a unique payment identifier. This will provide you with a connection in the payment lifecycle
 
 > **Limits**
 >
@@ -19,11 +23,6 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts/Zm9PTl
 ```
 
 ## Response
-
-> [!IMPORTANT]  
->
-> - Pairing transactions in the state `PDNG` -> `BOOK` can be done using the `references.accountServicer` attribute. It is the same for both transaction statuses.
-> - Use the accountServicer attribute as a unique payment identifier. This will provide you with a connection in the payment lifecycle.
 
 ```json
 {
