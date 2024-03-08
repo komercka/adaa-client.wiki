@@ -63,7 +63,7 @@ Create a Software statement for your application and register it via the Client 
 
 #### 4. Construct a URL to the Application Registration endpoint and visit it in the _Client_'s browser
 
-- [Contruct a URL](./03-Application-Registration-OAuth2)
+- [Construct a URL](./03-Application-Registration-OAuth2)
 - Visit the constructed URL in the _Client_'s browser.
 - Browser redirects to _KB_ for an authorization of a _Client of KB_. ([example page](https://api.kb.cz/adaa-flow/disclaimer.html))
 
