@@ -105,38 +105,52 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts/Zm9PTl
       // Not relevant yet
     },
     {
-      "lastUpdated": "2022-06-16T11:10:00.336282Z",
+      "lastUpdated": "2024-03-11T13:14:14.97013Z",
       "accountType": "KB",
-      "entryReference": "205-26022021 1086000939773",
-      "iban": "CZ0301000001158830140287",
+ 
+      "entryReference": "PCOG3COLBEACCEGFLLMRFXSPY7U36MJ5BJVSBBYQCCAI5ZCI3POZB2XETCMC27KPWKBGEKTWTH6H2XDMJ5FRBAY",
+      // Payment identification number assigned by the bank.
+      // Not unique, please use references.accountServicer
+      "iban": "CZ5401000001154933990227",
+
       "creditDebitIndicator": "DEBIT",
       "transactionType": "CARD",
+
       "bankTransactionCode": {
-        "code": "30000201330",
-        "issuer": "CBA"
+          "code": "30000201000",
+          "issuer": "CBA"
+
       },
       "amount": {
-        "value": 2672.0,
-        "currency": "CZK"
+          "value": 208.0,
+          "currency": "CZK"
       },
-      "bookingDate": "2021-02-26",
-      "valueDate": "2021-02-23",
+      "valueDate": "2024-03-11",
       "instructed": {
-        "value": 2672.0,
-        "currency": "CZK"
+          "value": 208.0,
+          "currency": "CZK"
       },
-      "status": "BOOK",
+      "status": "PDNG",
+      // Item status (written off or credited payments) on account from the bank's perspective.
+      // Allowed values:
+      // - BOOK: posted items
+      // - PDNG: blocked items
+      //   - In the following days, the transaction with the BOOK status will arrive and the transaction with the PDNG status will disappear.
       "counterParty": {
-        "name": "HM.COM"
+          "name": "Alza.cz a.s."
       },
       "references": {
-        "accountServicer": "81ea35a30bb7d013",
-        "variable": "10128905",
-        "constant": "1178",
-        "specific": "102123001",
-        "receiver": "HM.COM 800040464 CZ 30 4917 79** **** 3844 VISA 23.02.2021 2.672,00 CZK"
+          "accountServicer": "484071474337311",
+          "variable": "15606922"
+      },
+      "additionalTransactionInformation": "477975XXXXXX8489",
+      // Masked PAN.
+      "cardTransactionDetails": {
+        // More information about the card transaction. This section is for card transactions only.
+          "holdExpirationDate": "2024-03-20"
+          // Information on the latest date for cancelling the block on the card
       }
-    },
+  }
     {
       "lastUpdated": "2022-06-16T11:10:00.336367Z",
       "accountType": "KB",
@@ -172,12 +186,19 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts/Zm9PTl
     }
   ],
   "totalPages": 3,
+  // Total number of pages
   "pageNumber": 0,
+  // Current page
   "pageSize": 20,
+  // Number of entries per page, maximum is 20.
   "numberOfElements": 20,
+  // Actual number of entries on the page.
   "first": true,
+  // If this first page is true, otherwise false
   "last": false,
+  // If this last page is true, otherwise false
   "empty": false
+  // If no records are returned is true, otherwise false
 }
 ```
 
