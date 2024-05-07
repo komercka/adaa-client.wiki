@@ -1,5 +1,8 @@
 # Balances
 
+- `PREVIOUSLY_CLOSED_BOOK` - the accounting balance
+- `CLOSING_AVAILABLE` - available balance
+
 ## Request Balances
 
 ```bash
@@ -15,6 +18,7 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts/SU1iL3
 [
   {
     "type": "CLOSING_AVAILABLE",
+    // the accounting balance
     "creditDebitIndicator": "CREDIT",
     "amount": {
       "value": 85061.41,
@@ -28,6 +32,7 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v1/accounts/SU1iL3
   },
   {
     "type": "PREVIOUSLY_CLOSED_BOOK",
+    // available balance
     "creditDebitIndicator": "CREDIT",
     "amount": {
       "value": 85061.41,
