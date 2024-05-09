@@ -594,7 +594,13 @@ HTTP 200
 
 # Subscribe notification
 
+- To test the notifications, fill in the `eventApiUrl` parameter and  your defined `eventApiKey`.
+- We're testing whether the endpoint is valid according to the [specification](https://github.com/komercka/adaa-eventapi-spring-boot-example/blob/master/rest/src/main/resources/openapi/adaa-event-api.yaml).
+- If you want to avoid validation of your endpoint and only send a notification to it, use the following value in the `"eventApiKey": "no-valid"`
+
 ## Request
+
+
 
 ```js
 curl --location 'https://api-gateway.kb.cz/sandbox/adaa/v1/accounts/Q1oxMzAxMDAwOTAxMTQ3NzcxODAwMjI3OkNaSw/transactions/event-subscriptions' \
