@@ -9,7 +9,7 @@
 
 1) You own a Qualified certificate from one of the following CAs:
 >
-> - I.CA - [How to get a I.CA certificate](./certificates/How-to-get-a-I.CA-qualified-certificate)
+> - I.CA - [How to get a I.CA certificate](https://github.com/komercka/adaa-client/wiki/How-to-get-a-I.CA-qualified-certificate)
 > - PostSignum
 
 ## Request
