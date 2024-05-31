@@ -67,7 +67,7 @@ sequenceDiagram
     App->>Client_Browser: 7. Construct URL for Authorization code Token
     Client_Browser->>KB_Interface: Visit URL for auth code
     KB_Interface->>KB_Client: 8. Client of KB confirms app scopes inside KB's interface
-    KB_Client-->>KB_Interface : Confirm connection + Accounts selection    
+    KB_Client-->>KB_Interface : Confirm connection  
     KB_Interface->>Client_Browser: Redirect back with auth code 
     Client_Browser-->>App : Send data auth_code to redirectUris   
     App->>OAuth2_API: 9. Obtain Refresh token (grant_type=authorization_code)
