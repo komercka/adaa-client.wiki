@@ -5,7 +5,11 @@ This allows you to receive information about your ability to read the account tr
 
 This is a webhook based API. You need to provide your API endpoint to receive notifications.
 
-## Create your webhook endpoints 
+> [!IMPORTANT]  
+>
+> If we notify you of a change to your account we expect a response from you `HTTP 204` when we receive the notification, you can then download the data
+
+## Create your webhook endpoints
 
 You need to create endpoints on your app which will be called by _KB_ when the bank account history has updated.
 
@@ -15,6 +19,8 @@ You need to create endpoints on your app which will be called by _KB_ when the b
   - 194.50.226.179
 
 ## Create a subscription
+
+- After registering your endpoint, we verify the availability of your API using the `/version` method (detail in [specification](https://github.com/komercka/adaa-eventapi-spring-boot-example/blob/master/rest/src/main/resources/openapi/adaa-event-api.yaml)) and expect a return value including a `body`.
 
 ### Request
 
