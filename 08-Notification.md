@@ -7,7 +7,7 @@ This is a webhook based API. You need to provide your API endpoint to receive no
 
 > [!IMPORTANT]  
 >
-> If we notify you of a change to your account we expect a response from you `HTTP 204` when we receive the notification, you can then download the data
+> If we notify you of a change to your account we expect a response from you `HTTP 204` (up to 5s). Once we receive the response, you can download the data immediately.
 
 ## Create your webhook endpoints
 
