@@ -10,7 +10,7 @@
 
 > **Limits**
 >
-> - time limit to start download next page is 10 sec
+> - paging - you must always start downloading the next page in less than 10 seconds from the previous request
 > - limit for download is one per hour, if you want download more try [Continue to Notification...](./08-Notification)
 > - maximum is 100 transaction on page - parameter `size`
 
