@@ -43,10 +43,7 @@ sequenceDiagram
 ```
 
 ## Developer registers on [API portal](https://developers.kb.cz)
-
-- create application
-- subcribe to API (Client Registration sandbox, OAuth2 sandbox, Adaa sandbox API)
-- create API key (apiKey)
+* Create API key (apiKey) for Client Registration sandbox, OAuth2 sandbox, Adaa sandbox API (in detail of specific service).
 
 # Software Statements
 
@@ -56,13 +53,6 @@ sequenceDiagram
 > - Please fill in email, we will contact you about news or tokens validity
 
 ## Request
-
-> **Prerequisites for this request**
->
-> Qualified certificate from
->
-> - I.CA
-> - PostSignum
 
 ```js
 curl --location 'https://api-gateway.kb.cz/sandbox/client-registration/v2/software-statements' \
