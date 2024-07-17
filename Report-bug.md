@@ -14,7 +14,7 @@ These details will help us accurately identify the issue and quickly find a solu
 - **Unique Call Identifier**: Include a unique identifier for the API call (`x-correlation-id`), if available, to help trace the specific request.
 - **Date and Time**: Specify the date and time when the error occurred.
 
-### Optional
+### Optional (but very helpful)
 
 - **Request Headers**: Provide all headers sent in the request.
 - **Request Body**: Include the request body if relevant. Anonymize sensitive information if necessary.
