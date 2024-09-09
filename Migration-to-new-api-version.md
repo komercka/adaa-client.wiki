@@ -1,8 +1,11 @@
 # Migration guide
 
-Migration guide to the new api version (<https://developers.kb.cz>).
+Instructions for the release of a new version of the API Business Suite.
 
-<details><summary> Instructions for API business suite (ADAA - Account direct Access API)</summary>
+**These changes do not affect the API:**
+
+- Batch Payment Initiation Service
+- Direct access to card data (CARDDA)
 
 ## 1. Login into the new API portal
 
@@ -14,6 +17,7 @@ Migration guide to the new api version (<https://developers.kb.cz>).
 > You can safely skip step 2.
 
 - URL has changed: <https://client-registration.api-gateway.kb.cz/v3>.
+- Generate new `apiKey`.
 - v2 will be operational until 31.10.2024.
 
 ## 3. _Client_ Application registration
@@ -26,10 +30,11 @@ Migration guide to the new api version (<https://developers.kb.cz>).
 ## 4. Authenticate your requests via the new Oauth2 v2 API
 
 - URL has changed: <https://api-gateway.kb.cz/oauth2/v3>.
+- Generate new `apiKey`.
 - v2 will be operational until 31.10.2024.
 
 ## 5. Account direct access v3
 
 - URL has changed: <https://api-gateway.kb.cz/adaa/v3>.
-
-</details>
+- Generate new `apiKey`.
+- v2 will be operational until 31.10.2024
