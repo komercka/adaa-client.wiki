@@ -2,7 +2,7 @@
 
 Instructions for the release of a new version of the API Business Suite.
 
-**These changes do not affect the API:**
+**These changes do not affect the following APIs:**
 
 - Batch Payment Initiation Service
 - Direct access to card data (CARDDA)
