@@ -11,7 +11,7 @@ Instructions for the release of a new version of the API Business Suite.
 
 - Login to <https://developers.kb.cz> - you can use the username and password from the old API portal.
 
-## 2. New Software statements v2
+## 2. New Software statements v3
 
 > **IF YOU HAVE ALREADY REGISTERED YOUR APP IN THE OLD API PORTAL, YOU DON'T NEED TO REGISTER IT AGAIN IN THE NEW API PORTAL.** \
 > You can safely skip step 2.
@@ -33,8 +33,8 @@ Instructions for the release of a new version of the API Business Suite.
 - Generate new `apiKey`.
 - v2 will be operational until 31.10.2024.
 
-## 5. Account direct access v3
+## 5. Account direct access v2
 
-- URL has changed: <https://api-gateway.kb.cz/adaa/v3>.
+- URL has changed: <https://api-gateway.kb.cz/adaa/v2>.
 - Generate new `apiKey`.
 - v2 will be operational until 31.10.2024

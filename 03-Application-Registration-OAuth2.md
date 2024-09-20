@@ -6,8 +6,8 @@ This step creates an App connection in _KB_ between the _Client of KB_ (your use
 
 ## Request
 
-**Sandbox** `https://api-gateway.kb.cz/sandbox/client-registration-ui/v1/saml/register` \
-**Production** `https://api-gateway.kb.cz/client-registration-ui/v1/saml/register`
+**Sandbox** `https://api-gateway.kb.cz/sandbox/client-registration-ui/v2/saml/register` \
+**Production** `https://api-gateway.kb.cz/client-registration-ui/v2/saml/register`
 
 #### URL parameters
 
