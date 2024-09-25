@@ -27,7 +27,7 @@ Instructions for the release of a new version of the API Business Suite.
 
 - URL has changed: <https://api-gateway.kb.cz/client-registration-ui/v2/saml/>
 
-## 4. Authenticate your requests via the new Oauth2 v2 API
+## 4. Authenticate your requests via the new Oauth2 v3 API
 
 - URL has changed: <https://api-gateway.kb.cz/oauth2/v3>.
 - Generate new `apiKey`.
