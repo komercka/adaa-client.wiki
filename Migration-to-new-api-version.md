@@ -33,8 +33,8 @@ Instructions for the release of a new version of the API Business Suite.
 - Generate new `apiKey`.
 - v2 will be operational until 31.10.2024.
 
-## 5. Account direct access v2
+## 5. Account direct access API v2
 
 - URL has changed: <https://api-gateway.kb.cz/adaa/v2>.
 - Generate new `apiKey`.
-- v2 will be operational until 31.10.2024
+- v1 will be operational until 31.10.2024
