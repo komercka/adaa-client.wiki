@@ -7,11 +7,11 @@ Instructions for the release of a new version of the API Business Suite.
 - Batch Payment Initiation Service
 - Direct access to card data (CARDDA)
 
-## 1. Login into the new API portal
+## 1. Login into the API portal
 
-- Login to <https://developers.kb.cz> - you can use the username and password from the old API portal.
+- Login to <https://developers.kb.cz> - you can use the username and password.
 
-## 2. New Software statements v3
+## 2. New Client registration (Software statements) v3
 
 > **IF YOU HAVE ALREADY REGISTERED YOUR APP IN THE OLD API PORTAL, YOU DON'T NEED TO REGISTER IT AGAIN IN THE NEW API PORTAL.** \
 > You can safely skip step 2.
