@@ -13,9 +13,6 @@ Instructions for the release of a new version of the API Business Suite.
 
 ## 2. New Client registration (Software statements) v3
 
-> **IF YOU HAVE ALREADY REGISTERED YOUR APP IN THE OLD API PORTAL, YOU DON'T NEED TO REGISTER IT AGAIN IN THE NEW API PORTAL.** \
-> You can safely skip step 2.
-
 - URL has changed: <https://client-registration.api-gateway.kb.cz/v3>.
 - Generate new `apiKey`.
 - v2 will be operational until 31.10.2024.
