@@ -1,5 +1,19 @@
 # Error codes
 
+## Client registration
+
+| Error code               | Message                                                                                               | Solver             |
+|-------------------------|----------------------------------------------------------------------------------------------------|----------------------|
+|         |                                                            |                |
+
+## OAuth2
+
+| Error code               | Message                                                                                               | Solver             |
+|-------------------------|----------------------------------------------------------------------------------------------------|----------------------|
+|        |                                                       |                |
+
+## ADAA
+
 | Error code               | Message                                                                                               | Solver             |
 |-------------------------|----------------------------------------------------------------------------------------------------|----------------------|
 | ACCOUNT_NOT_FOUND        | Account not found for account id '%s'.                                                             | Developer               |
@@ -18,7 +32,7 @@
 | INVALID_ACCOUNT_ID       | Account id '%s' has invalid format.                                                                | Developer            |
 | INVALID_CORRELATION_ID   | Invalid value in header 'x-correlation-id'.                                                        | Developer            |
 
-## Example
+### Example
 
 ```js
 {
