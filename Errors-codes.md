@@ -16,7 +16,7 @@
 
 | Error code               | Message                                                                                               | Solver             | Solution |
 |-------------------------|----------------------------------------------------------------------------------------------------|----------------------| --|
-|  INVALID_GRANT      | The provided access grant is invalid, expired, or revoked.                                                      | Developer               | Code has validity only 2 minutes |
+|  INVALID_GRANT      | The provided access grant is invalid, expired, or revoked.                                                      | Developer               | Code has validity only 2 minutes, please generate code again |
 
 ## ADAA
 
@@ -34,24 +34,7 @@
 | REQUEST_IS_THROTTLED     | Unchanged data download limit reached. Use publish-subscribe pattern for data change notifications. | Developer    | [Use Notification...](./07-Notification) |
 | EVENT_API_UNREACHABLE    | EventAPI at URL '%s' unreachable.                                                                  | Developer              | |
 | INVALID_EVENT_API_VERSION| Invalid EventAPI version '%s' at URL '%s'. Required version '%s'.                                  | Developer              | |
-| URL_BLOCKED_BY_KB        | URL '%s' communication temporarily not allowed by KB.                                              | KB     | |
+| URL_BLOCKED_BY_KB        | URL '%s' communication temporarily not allowed by KB.                                              | KB     |  email us at <api@kb.cz> |
 | INVALID_CURRENCY         | Currency code '%s' does not exist.                                                                 | Developer            | |
 | INVALID_ACCOUNT_ID       | Account id '%s' has invalid format.                                                                | Developer            | |
 | INVALID_CORRELATION_ID   | Invalid value in header 'x-correlation-id'.                                                        | Developer            | |
-
-### Example
-
-```js
-{
-    "errors": [
-        {
-            "additionalInfo": {
-                "parameterName": "toDate",
-                "rejectedValue": "2025-05-23"
-            },
-            "code": "DATE_IN_FUTURE",
-            "message": "Field 'toDate' with value '2025-05-23' cannot be in the future."
-        }
-    ]
-}
-```
