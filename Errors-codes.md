@@ -8,9 +8,9 @@
 
 ## Client registration
 
-| Error code               | Message                                                                                               | Solver             |
-|-------------------------|----------------------------------------------------------------------------------------------------|----------------------|
-|         |                                                            |                |
+| Error code               | Message                                                                                               | Solver             | Solution |
+|-------------------------|----------------------------------------------------------------------------------------------------|----------------------| - |
+|  FORBIDDEN       |  Missing certificate                                                          |  Developer              | Check the correct certificate. Details is in [Software Statement](./02-Software-Statements) |
 
 ## OAuth2
 
