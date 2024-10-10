@@ -5,6 +5,7 @@
 | Error code               | Message                                                                                               | Solver             | Solution |
 |-------------------------|----------------------------------------------------------------------------------------------------|----------------------|----------------------|
 |  900901                   | Invalid Credentials                                                                               |  Developer            |  Generate an `apiKey` for the API on the developers portal <https://developers.kb.cz/manual#apikey>             |
+|  900908 | Resource forbidden | Developer | Generate an `apiKey` for the API on the developers portal <https://developers.kb.cz/manual#apikey> |
 
 ## Client registration
 
