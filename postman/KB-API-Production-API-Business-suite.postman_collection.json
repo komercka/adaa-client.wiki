@@ -38,10 +38,10 @@
               "raw": "{\n    \"softwareName\": \"Moje aplikace\",\n    \"softwareNameEn\": \"My app\",\n    \"softwareId\": \"f64bf2e447e545228c78e07b091a82ee\",\n    \"softwareVersion\": \"1.0\",\n    \"softwareUri\": \"https://kb.cz\",\n    \"redirectUris\": [\n        \"https://client.example.org/callback\",\n        \"https://client.example.org/callback-backup\"\n    ],\n    \"tokenEndpointAuthMethod\": \"client_secret_post\",\n    \"grantTypes\": [\n        \"authorization_code\",\n        \"refresh_token\"\n    ],\n    \"responseTypes\": [\n        \"code\"\n    ],\n    \"registrationBackUri\": \"https://client.example.org/backuri\",\n    \"contacts\": [\n        \"email: email@domain.com\"\n    ],\n    \"logoUri\": \"https://example.org/logo.png\",\n    \"tosUri\": \"https://client.example.org/tos\",\n    \"policyUri\": \"https://client.example.org/policy\"\n}"
             },
             "url": {
-              "raw": "https://client-registration.api-gateway.kb.cz/v2/software-statements",
+              "raw": "https://client-registration.api-gateway.kb.cz/v3/software-statements",
               "protocol": "https",
               "host": ["client-registration", "api-gateway", "kb", "cz"],
-              "path": ["v2", "software-statements"]
+              "path": ["v3", "software-statements"]
             }
           },
           "response": []
@@ -145,7 +145,6 @@
               {
                 "key": "Content-Type",
                 "value": "application/x-www-form-urlencoded",
-                "name": "Content-Type",
                 "type": "text"
               }
             ],
@@ -264,7 +263,6 @@
               {
                 "key": "Content-Type",
                 "value": "application/x-www-form-urlencoded",
-                "name": "Content-Type",
                 "type": "text"
               }
             ],
