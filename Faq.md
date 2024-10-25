@@ -31,7 +31,7 @@ The client can do this in Mojebanka or Mojebanka Business:
 - use the accountServicer attribute as a unique payment identifier. This will provide you with a connection in the payment lifecycle
 
 ## Wrong API key (response error 900900, 900901, 900908)
- - i.e. `{"code":"900900","message":"Authentication Failure","description":" Authentication Failure"}` - **API key** is **not valid** for specific API service.
- - API key can by valid for different service or different version of specific API service.
- - For more information see [Errors codes](./Errors-codes#error-codes).
- 
+
+- i.e. `{"code":"900900","message":"Authentication Failure","description":" Authentication Failure"}` - **API key** is **not valid** for specific API service.
+- API key can by valid for different service or different version of specific API service.
+- For more information see [Errors codes](./Errors-codes#error-codes).
