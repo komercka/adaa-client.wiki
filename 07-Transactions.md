@@ -99,8 +99,11 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v2/accounts/Zm9PTl
         "accountServicer": "311892adb7f2b601",
         // Bank unique references associated with the payment,
 
-        "receiver": "PLATBA"
+        "receiver": "PLATBA",
         // Message to recipients
+
+        "MyDescription" : "Platba za dárek"
+        // Description for me
       },
       "additionalTransactionInformation": "Ach deposit"
       // Not relevant yet
@@ -181,7 +184,8 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v2/accounts/Zm9PTl
         "bankCode": "0800"
       },
       "references": {
-        "accountServicer": "2a298af7ee51cdff"
+        "accountServicer": "2a298af7ee51cdff",
+        "MyDescription" : "Platba za dárek"
       },
       "additionalTransactionInformation": "Force pay debit, OI00014M3AZ"
     }
