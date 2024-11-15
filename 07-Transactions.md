@@ -102,7 +102,7 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v2/accounts/Zm9PTl
         "receiver": "PLATBA",
         // Message to recipients
 
-        "MyDescription" : "Platba za dárek"
+        "myDescription" : "Platba za dárek"
         // Description for me
       },
       "additionalTransactionInformation": "Ach deposit"
@@ -185,7 +185,7 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v2/accounts/Zm9PTl
       },
       "references": {
         "accountServicer": "2a298af7ee51cdff",
-        "MyDescription" : "Platba za dárek"
+        "myDescription" : "Platba za dárek"
       },
       "additionalTransactionInformation": "Force pay debit, OI00014M3AZ"
     }
