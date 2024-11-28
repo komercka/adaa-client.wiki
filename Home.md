@@ -58,16 +58,16 @@ sequenceDiagram
     KB_Client->>App : Register App to KB
     App->>Client_Browser: 4. Construct URL for App Registration
     Client_Browser->>KB_Interface: Redirect to KB
-    KB_Interface->>KB_Client: 5.Client of KB registers app connection + Accounts selection
-    KB_Client-->>KB_Interface : Confirm connection + Accounts selection
+    KB_Interface->>KB_Client: 5.Client of KB registers app connection
+    KB_Client-->>KB_Interface : Confirm connection
     KB_Interface->>Client_Browser: Redirect back with app registration info
     Client_Browser-->>App : Send data encryptedData to registrationBackUri
     App->>App: 6. Decrypt app registration info
     KB_Client->>App : Connect app to KB
     App->>Client_Browser: 7. Construct URL for Authorization code Token
     Client_Browser->>KB_Interface: Visit URL for auth code
-    KB_Interface->>KB_Client: 8. Client of KB confirms app scopes inside KB's interface
-    KB_Client-->>KB_Interface : Confirm connection  
+    KB_Interface->>KB_Client: 8. Client of KB confirms app scopes inside KB's interface + Accounts selection
+    KB_Client-->>KB_Interface : Confirm connection + Accounts selection  
     KB_Interface->>Client_Browser: Redirect back with auth code 
     Client_Browser-->>App : Send data auth_code to redirectUris   
     App->>OAuth2_API: 9. Obtain Refresh token (grant_type=authorization_code)
@@ -109,7 +109,6 @@ Create a Software statement for your application and register it via the Client 
 
 - _Client of KB_ continues to login to _KB_. ([example page](https://api.kb.cz/adaa-flow/login.html))
 - _Client of KB_ confirms authorization via an authorization app (KB Klíč). ([example page](https://api.kb.cz/adaa-flow/klic-aplikace.html))
-- _Client of KB_ chooses accounts to be authorized with the API. ([example page](https://api.kb.cz/adaa-flow/vyber-uctu.html))
 - _KB_ redirects back to a callback url provided in the software statement and that way transfers control back to the app.
 
 #### 6. Decrypt the application registration information
@@ -129,10 +128,11 @@ Using the client_id obtained in the previous step, construct a URL to get the au
 - Visit the constructed URL in the _Client_'s browser.
 - Browser redirects to _KB_ for an authorization of a _Client of KB_.
 
-#### 8. _Client of KB_ confirms app scopes inside _KB_'s interface
+#### 8. _Client of KB_ confirms app scopes and accounts inside _KB_'s interface
 
 - _Client of KB_ continues to login to _KB_. ([example page](https://api.kb.cz/adaa-flow/login2.html))
 - _Client of KB_ confirms scopes ([example page]((https://api.kb.cz/adaa-flow/klic-ucty.html)))
+- _Client of KB_ chooses accounts to be authorized with the API. ([example page](https://api.kb.cz/adaa-flow/vyber-uctu.html))
 - _KB_ redirects back to a callback url provided in the request URL parameter and that way transfers control back to the app.
 
 #### 9. Obtain Refresh token and Access Token using the Authorization code
