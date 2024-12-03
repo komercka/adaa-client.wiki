@@ -90,9 +90,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/sandbox/oauth2-authorization-ui/v2/?response_type=code&client_id=ExampleClient-6303&redirect_uri=http://localhost:8888/&scope=adaa%20card_data%20bpisp&state=xyz",
+              "raw": "{{baseUrl}}/sandbox/oauth2-authorization-ui/v3/?response_type=code&client_id=ExampleClient-6303&redirect_uri=http://localhost:8888/&scope=adaa%20card_data%20bpisp&state=xyz",
               "host": ["{{baseUrl}}"],
-              "path": ["sandbox", "oauth2-authorization-ui", "v2", ""],
+              "path": ["sandbox", "oauth2-authorization-ui", "v3", ""],
               "query": [
                 {
                   "key": "response_type",
