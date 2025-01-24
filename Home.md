@@ -154,7 +154,7 @@ Using the client_id obtained in the previous step, construct a URL to get the au
 - Make a flow to create an Application Registration by the user (step 4) - each user needs only 1 application
 - Make a flow for Refresh token acquisition and renewal (step 7) - once every 12 months or sooner. Refresh token is valid for 12 months.
 - Check out our [demo app](https://api.kb.cz/adaa-flow/)
-- For more information about user interface requirements see [Third-Party Application Frontend Guide](./FE.md)
+- For more information about user interface requirements see [Third-Party Application Frontend Guide](./Frontend-guide.mdfrontend-guide.md)
 
 ## Errors codes handling
 
