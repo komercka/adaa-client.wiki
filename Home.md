@@ -158,14 +158,14 @@ Using the client_id obtained in the previous step, construct a URL to get the au
 
 ## Errors codes handling
 
-- error codes and their resolutions, please refer to the [error code documentation](./Errors-codes.md)
+- error codes and their resolutions, please refer to the [error code documentation](./Errors-codes)
 
 ## How report a bug
 
 If you encounter any issues during implementation, please report them to our support team at <api@kb.cz>. To ensure efficient resolution:
 
-Follow the [guidelines](Report-bug.md) outlined in our bug reporting documentation.
+Follow the [guidelines](./Report-bug) outlined in our bug reporting documentation.
 Provide all requested information in the specified format
 Include relevant error codes and detailed descriptions.
 
-Following these [reporting guidelines](Report-bug.md) helps us process and resolve issues more efficiently, ultimately improving the implementation experience for all developers.
+Following these [reporting guidelines](./Report-bug) helps us process and resolve issues more efficiently, ultimately improving the implementation experience for all developers.
