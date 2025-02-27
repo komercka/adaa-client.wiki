@@ -158,7 +158,7 @@ Using the client_id obtained in the previous step, construct a URL to get the au
 
 ## Errors codes handling
 
-- error codes and their resolutions, please refer to the [error code documentation](./Errors-codes)
+- error codes and their resolutions, please refer to the [error code documentation](./Error-codes)
 
 ## How report a bug
 
