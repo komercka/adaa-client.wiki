@@ -20,27 +20,37 @@ curl --location --request GET 'https://api-gateway.kb.cz/adaa/v2/accounts' \
   {
     "accountId": "SU1iL3NaSmR1b3NYWEZLOTk2MG8rNVV6VzB4MzAvV3ExTWpHQVRmL2JNT2N3RWVCa0VXQVA3MnNabkJTc3BteldvNWNGT1U4U1VBbDREWXY1WlZMOGc9PQ",
     "iban": "CZ3201000000863596610267",
-    "currency": "CZK"
+    "currency": "CZK",
+    "nameI18N": "MůjÚčet 1",
+    "productI18N": "MůjÚčet/MyAccount"
   },
   {
     "accountId": "aGZ0dCtjeTAzQjRabXN5OE9wYVZFeFA1Rk1Oa3hiQmNLMDVnTWdHRjJ2bWF6YVNZbTdhN04rWDdMYUV2aWVFbW1JZy94ckE1SlRJdys3bVpoSy93bHc9PQ",
     "iban": "CZ5401000001154933990227",
-    "currency": "CZK"
+    "currency": "CZK",
+    "nameI18N": "MůjÚčet 2",
+    "productI18N": "MůjÚčet/MyAccount"
   },
   {
     "accountId": "eXBCcDBLUEFCT0Y0MUFSS2x6b0RNZUJHZzJHdk5wSlhFWWdKeWEySFlabkU4OEZJQTcxU05kLzc1SnFKa0dlZmF2RzRQbHgrVDY1QXZvZHhNWXZ1Vnc9PQ",
     "iban": "CZ0301000001158830140287",
-    "currency": "CZK"
+    "currency": "CZK",
+    "nameI18N": "MůjÚčet 3",
+    "productI18N": "MůjÚčet/MyAccount"
   },
   {
     "accountId": "MlU5bnduTlVrY3p2S1NLd1UrWXc4QVNsbUhwaGVTcHVlaVJFbGFlWVM2OERBc2psMi9TcXQrV0dOUTZSN1oxOVFUSW80Njd6RW5MbFlPbEN5MkdmUUE9PQ",
     "iban": "CZ7901000001232334800277",
-    "currency": "CZK"
+    "currency": "CZK",
+    "nameI18N": "MůjÚčet operativní",
+    "productI18N": "MůjÚčet/MyAccount"
   },
   {
     "accountId": "VlNyQjNMekpwMXo4WGJ4LzdQS2x3cm5iY3FIUHJ5djVIbkRWaHVkdHlRVjFWTnVTRzNUMzN2UHBjMERhaS9GbnE3aTlnSTVBUjdZWGR6MG1GeThFalE9PQ",
     "iban": "CZ2301000001071660240207",
-    "currency": "CZK"
+    "currency": "CZK",
+    "nameI18N": "MůjÚčet fakturační",
+    "productI18N": "MůjÚčet/MyAccount"
   }
 ]
 ```
