@@ -25,7 +25,7 @@ You need to create endpoints on your app which will be called by _KB_ when the b
 ### Request
 
 ```bash
-curl --location --request POST 'https://api-gateway.kb.cz/api/adaa/v2/accounts/NUZZUGh1NlpMV2ErbThHRGdCTytHN01SY1ZVVVN3RDdRN3loUGdkK2pKQk5GMFU1WTZvNnJnRWE2em1pK3NOUmdvVEtTd3JDSFJqQi9tYUsvaW9Zd2c9PQ/transactions/event-subscriptions' \
+curl --location --request POST 'https://api-gateway.kb.cz/adaa/v2/accounts/NUZZUGh1NlpMV2ErbThHRGdCTytHN01SY1ZVVVN3RDdRN3loUGdkK2pKQk5GMFU1WTZvNnJnRWE2em1pK3NOUmdvVEtTd3JDSFJqQi9tYUsvaW9Zd2c9PQ/transactions/event-subscriptions' \
 --header 'x-correlation-id: 6491e392-e4ef-46a3-bd68-6b0696ab6cf3' \
 --header 'apiKey: 3a7f779a-8cc1-364f-be2b-9ea161f63817' \
 --header 'Content-Type: application/json' \
