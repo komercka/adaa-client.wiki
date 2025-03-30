@@ -1,989 +1,997 @@
 {
-  "info": {
-    "_postman_id": "9cefda65-54b0-41b5-a00d-7912f1e82cdf",
-    "name": "KB API - Production - API Business suite",
-    "description": "More info about service [API Business suite | Komerční banka (kb.cz)](https://www.kb.cz/cs/kbapi/sluzby-kb-api/api-business-suite)\n\nGeneral info [www.kb.cz/api](http://www.kb.cz/api)\n\nDocumentation - [https://github.com/komercka/adaa-client/wiki](https://github.com/komercka/adaa-client/wiki)\n\n## 🔖 **How to use this template**\n\n#### **Step 1: Send requests**\n\nRESTful APIs allow you to perform CRUD operations using the POST, GET, PUT, and DELETE HTTP methods.\n\nThis collection contains each of these request types. Open each request and click \"Send\" to see what happens.\n\n#### **Step 2: Update the variable**\n\nVariables enable you to store and reuse values in Postman.\n\nWe have created a variables called\n\n- `apiKeyClientIdentity`, API: Client Registration Sandbox\n    \n- `apiKeyOAuth2`, API: Oauth2 Sandbox\n    \n- `apiKeyAdaa`, API: Account direct access Sandbox\n    \n\nReplace it with your apiKey from API Portal at [https://developers.kb.cz](https://developers.kb.cz).",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "5672540"
-  },
-  "item": [
-    {
-      "name": "software statements",
-      "item": [
-        {
-          "name": "API to register new software v3",
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
-              },
-              {
-                "key": "apiKey",
-                "value": "{{apiKeyClientIdentity}}",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"softwareName\": \"Moje aplikace\",\n    \"softwareNameEn\": \"My app\",\n    \"softwareId\": \"f64bf2e447e545228c78e07b091a82ee\",\n    \"softwareVersion\": \"1.0\",\n    \"softwareUri\": \"https://kb.cz\",\n    \"redirectUris\": [\n        \"https://client.example.org/callback\",\n        \"https://client.example.org/callback-backup\"\n    ],\n    \"tokenEndpointAuthMethod\": \"client_secret_post\",\n    \"grantTypes\": [\n        \"authorization_code\",\n        \"refresh_token\"\n    ],\n    \"responseTypes\": [\n        \"code\"\n    ],\n    \"registrationBackUri\": \"https://client.example.org/backuri\",\n    \"contacts\": [\n        \"email: email@domain.com\"\n    ],\n    \"logoUri\": \"https://example.org/logo.png\",\n    \"tosUri\": \"https://client.example.org/tos\",\n    \"policyUri\": \"https://client.example.org/policy\"\n}"
-            },
-            "url": {
-              "raw": "https://client-registration.api-gateway.kb.cz/v3/software-statements",
-              "protocol": "https",
-              "host": ["client-registration", "api-gateway", "kb", "cz"],
-              "path": ["v3", "software-statements"]
-            }
-          },
-          "response": []
-        }
-      ],
-      "description": "Documentation [https://github.com/komercka/adaa-client/wiki/02-Software-Statements](https://github.com/komercka/adaa-client/wiki/02-Software-Statements)"
-    },
-    {
-      "name": "oauth2",
-      "item": [
-        {
-          "name": "Register OAuth2 client",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/client-registration-ui/v2/saml/register?registrationRequest=ewogICAgImNsaWVudE5hbWUiOiAiRXhhbXBsZUNsaWVudCIsCiAgICAiY2xpZW50TmFtZUVuIjogIkV4YW1wbGVDbGllbnQiLAogICAgImFwcGxpY2F0aW9uVHlwZSI6ICJ3ZWIiLAogICAgInJlZGlyZWN0VXJpcyI6IFsiaHR0cHM6Ly9jbGllbnQuZXhhbXBsZS5vcmcvY2FsbGJhY2siXSwKICAgICJzY29wZSI6IFsiYWRhYSJdLAogICAgImVuY3J5cHRpb25BbGciOiAiQUVTLTI1NiIsCiAgICAiZW5jcnlwdGlvbktleSI6ICJNbk0xZGpoNUwwSS9SU2hJSzAxaVVXVlVhRmR0V25FemREWjNPWG9rUXlZPSIsCiAgICAic29mdHdhcmVTdGF0ZW1lbnQiOiAiZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUpMYjIxbGNzU05ic090SUVKaGJtdGhJRlJGVTFRaUxDSnBZWFFpT2pFMk5EazBNRFk0TmpFc0ltVjRjQ0k2TVRZMk5URXpNVFkyTVN3aWRtVnVaRzl5VG1GdFpTSTZJa1Y0WVcxd2JHVlBjbWRoYm1sNllYUnBiMjRpTENKMlpXNWtiM0pTWldkcGMzUnlZWFJwYjI1T2RXMWlaWElpT2lJeE1qTTBOVFlpTENKemIyWjBkMkZ5WlU1aGJXVWlPaUpGZUdGdGNHeGxRMnhwWlc1MElpd2ljMjltZEhkaGNtVk9ZVzFsUlc0aU9pSkZlR0Z0Y0d4bFEyeHBaVzUwSWl3aWMyOW1kSGRoY21WSlpDSTZJbUk0TlRkbU1UYzFORFpoTURRek9EaGlNbUprTW1Zd01EbGlOVEEwT1RobElpd2ljMjltZEhkaGNtVldaWEp6YVc5dUlqb2lNUzR3SWl3aWMyOW1kSGRoY21WVmNta2lPaUpvZEhSd2N6b3ZMMk5zYVdWdWRDNWxlR0Z0Y0d4bExtOXlaeUlzSW5KbFpHbHlaV04wVlhKcGN5STZXeUpvZEhSd2N6b3ZMMk5zYVdWdWRDNWxlR0Z0Y0d4bExtOXlaeTlqWVd4c1ltRmpheUlzSW1oMGRIQnpPaTh2WTJ4cFpXNTBMbVY0WVcxd2JHVXViM0puTDJOaGJHeGlZV05yTFdKaFkydDFjQ0pkTENKMGIydGxia1Z1WkhCdmFXNTBRWFYwYUUxbGRHaHZaQ0k2SW1Oc2FXVnVkRjl6WldOeVpYUmZZbUZ6YVdNaUxDSm5jbUZ1ZEZSNWNHVnpJanBiSW1GMWRHaHZjbWw2WVhScGIyNWZZMjlrWlNJc0luSmxabkpsYzJoZmRHOXJaVzRpWFN3aWNtVnpjRzl1YzJWVWVYQmxjeUk2V3lKamIyUmxJbDBzSW5KbFoybHpkSEpoZEdsdmJrSmhZMnRWY21raU9pSm9kSFJ3Y3pvdkwyTnNhV1Z1ZEM1bGVHRnRjR3hsTG05eVp5OWlZV05yZFhKcElpd2lZMjl1ZEdGamRITWlPbHNpWlcxaGFXdzZJR1Y0WVcxd2JHVkFaWGhoYlhCc1pTNWpiMjBpWFN3aWJHOW5iMVZ5YVNJNkltaDBkSEJ6T2k4dlkyeHBaVzUwTG1WNFlXMXdiR1V1YjNKbkwyeHZaMjh1Y0c1bklpd2lkRzl6VlhKcElqb2lhSFIwY0hNNkx5OWpiR2xsYm5RdVpYaGhiWEJzWlM1dmNtY3ZkRzl6SWl3aWNHOXNhV041VlhKcElqb2lhSFIwY0hNNkx5OWpiR2xsYm5RdVpYaGhiWEJzWlM1dmNtY3ZjRzlzYVdONUluMC5rUjN3RVhVaXZUaU4zdTdTYmpIU1ZWTTRpblFydm5DS3Z4WHRVdG5GSHM5NS1IRUlBWEVqeG9sYlpVaTZPeF9EWlNwTWZkMXJ2QUJXWGhrYzlienBqSkRVVnNPcTlZZERuV290am5RU3ItVmhKaUFEVkQ3cjdOUGhORWJPLUhvYkdteWVKMW9waDdaalJFMzFwUFBKbC1feHVWazh4VFhKN1RzS21CSXJmcFhOVHBTZnQwbjBQMno1UVN5ZDJEZGRBMlJVVjBxUGZlRTBUQTd0SEszQzhqTEZwUmR2ZXVRelQyQlNLZFZ2VzZ5YzIyVGtCS1NyNWJEQ0RRSHJOal9zbEp1QTJhajkxdFpuZzVLYU44WGxXX0Z0cG5saFRXMUxNb0hpSHVOdU9DUW1OZFp0dnA2QTBkTnFfU2xwSGFZY003NXhFN0pNbUdyME9jeTJsdnktT3ciCn0=&state=client123",
-              "host": ["{{baseUrl}}"],
-              "path": ["client-registration-ui", "v2", "saml", "register"],
-              "query": [
-                {
-                  "key": "registrationRequest",
-                  "value": "ewogICAgImNsaWVudE5hbWUiOiAiRXhhbXBsZUNsaWVudCIsCiAgICAiY2xpZW50TmFtZUVuIjogIkV4YW1wbGVDbGllbnQiLAogICAgImFwcGxpY2F0aW9uVHlwZSI6ICJ3ZWIiLAogICAgInJlZGlyZWN0VXJpcyI6IFsiaHR0cHM6Ly9jbGllbnQuZXhhbXBsZS5vcmcvY2FsbGJhY2siXSwKICAgICJzY29wZSI6IFsiYWRhYSJdLAogICAgImVuY3J5cHRpb25BbGciOiAiQUVTLTI1NiIsCiAgICAiZW5jcnlwdGlvbktleSI6ICJNbk0xZGpoNUwwSS9SU2hJSzAxaVVXVlVhRmR0V25FemREWjNPWG9rUXlZPSIsCiAgICAic29mdHdhcmVTdGF0ZW1lbnQiOiAiZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUpMYjIxbGNzU05ic090SUVKaGJtdGhJRlJGVTFRaUxDSnBZWFFpT2pFMk5EazBNRFk0TmpFc0ltVjRjQ0k2TVRZMk5URXpNVFkyTVN3aWRtVnVaRzl5VG1GdFpTSTZJa1Y0WVcxd2JHVlBjbWRoYm1sNllYUnBiMjRpTENKMlpXNWtiM0pTWldkcGMzUnlZWFJwYjI1T2RXMWlaWElpT2lJeE1qTTBOVFlpTENKemIyWjBkMkZ5WlU1aGJXVWlPaUpGZUdGdGNHeGxRMnhwWlc1MElpd2ljMjltZEhkaGNtVk9ZVzFsUlc0aU9pSkZlR0Z0Y0d4bFEyeHBaVzUwSWl3aWMyOW1kSGRoY21WSlpDSTZJbUk0TlRkbU1UYzFORFpoTURRek9EaGlNbUprTW1Zd01EbGlOVEEwT1RobElpd2ljMjltZEhkaGNtVldaWEp6YVc5dUlqb2lNUzR3SWl3aWMyOW1kSGRoY21WVmNta2lPaUpvZEhSd2N6b3ZMMk5zYVdWdWRDNWxlR0Z0Y0d4bExtOXlaeUlzSW5KbFpHbHlaV04wVlhKcGN5STZXeUpvZEhSd2N6b3ZMMk5zYVdWdWRDNWxlR0Z0Y0d4bExtOXlaeTlqWVd4c1ltRmpheUlzSW1oMGRIQnpPaTh2WTJ4cFpXNTBMbVY0WVcxd2JHVXViM0puTDJOaGJHeGlZV05yTFdKaFkydDFjQ0pkTENKMGIydGxia1Z1WkhCdmFXNTBRWFYwYUUxbGRHaHZaQ0k2SW1Oc2FXVnVkRjl6WldOeVpYUmZZbUZ6YVdNaUxDSm5jbUZ1ZEZSNWNHVnpJanBiSW1GMWRHaHZjbWw2WVhScGIyNWZZMjlrWlNJc0luSmxabkpsYzJoZmRHOXJaVzRpWFN3aWNtVnpjRzl1YzJWVWVYQmxjeUk2V3lKamIyUmxJbDBzSW5KbFoybHpkSEpoZEdsdmJrSmhZMnRWY21raU9pSm9kSFJ3Y3pvdkwyTnNhV1Z1ZEM1bGVHRnRjR3hsTG05eVp5OWlZV05yZFhKcElpd2lZMjl1ZEdGamRITWlPbHNpWlcxaGFXdzZJR1Y0WVcxd2JHVkFaWGhoYlhCc1pTNWpiMjBpWFN3aWJHOW5iMVZ5YVNJNkltaDBkSEJ6T2k4dlkyeHBaVzUwTG1WNFlXMXdiR1V1YjNKbkwyeHZaMjh1Y0c1bklpd2lkRzl6VlhKcElqb2lhSFIwY0hNNkx5OWpiR2xsYm5RdVpYaGhiWEJzWlM1dmNtY3ZkRzl6SWl3aWNHOXNhV041VlhKcElqb2lhSFIwY0hNNkx5OWpiR2xsYm5RdVpYaGhiWEJzWlM1dmNtY3ZjRzlzYVdONUluMC5rUjN3RVhVaXZUaU4zdTdTYmpIU1ZWTTRpblFydm5DS3Z4WHRVdG5GSHM5NS1IRUlBWEVqeG9sYlpVaTZPeF9EWlNwTWZkMXJ2QUJXWGhrYzlienBqSkRVVnNPcTlZZERuV290am5RU3ItVmhKaUFEVkQ3cjdOUGhORWJPLUhvYkdteWVKMW9waDdaalJFMzFwUFBKbC1feHVWazh4VFhKN1RzS21CSXJmcFhOVHBTZnQwbjBQMno1UVN5ZDJEZGRBMlJVVjBxUGZlRTBUQTd0SEszQzhqTEZwUmR2ZXVRelQyQlNLZFZ2VzZ5YzIyVGtCS1NyNWJEQ0RRSHJOal9zbEp1QTJhajkxdFpuZzVLYU44WGxXX0Z0cG5saFRXMUxNb0hpSHVOdU9DUW1OZFp0dnA2QTBkTnFfU2xwSGFZY003NXhFN0pNbUdyME9jeTJsdnktT3ciCn0="
-                },
-                {
-                  "key": "state",
-                  "value": "client123"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Get authorization code",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "https://login.kb.cz/autfe/ssologin?response_type=code&client_id=Nejlepsiprodukt-4176&redirect_uri=https://client.example.org/callback&scope=adaa%20card_data&state=client123",
-              "protocol": "https",
-              "host": ["login", "kb", "cz"],
-              "path": ["autfe", "ssologin"],
-              "query": [
-                {
-                  "key": "response_type",
-                  "value": "code"
-                },
-                {
-                  "key": "client_id",
-                  "value": "Nejlepsiprodukt-4176"
-                },
-                {
-                  "key": "redirect_uri",
-                  "value": "https://client.example.org/callback"
-                },
-                {
-                  "key": "scope",
-                  "value": "adaa%20card_data"
-                },
-                {
-                  "key": "state",
-                  "value": "client123"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Get refresh token",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "var jsonData = pm.response.json();",
-                  "pm.collectionVariables.set(\"accessToken\", jsonData.access_token);"
-                ],
-                "type": "text/javascript",
-                "packages": {}
-              }
-            }
-          ],
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
-              },
-              {
-                "key": "apiKey",
-                "value": "{{apiKeyOAuth2}}",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/x-www-form-urlencoded",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "urlencoded",
-              "urlencoded": [
-                {
-                  "key": "redirect_uri",
-                  "value": ""
-                },
-                {
-                  "key": "code",
-                  "value": ""
-                },
-                {
-                  "key": "client_id",
-                  "value": ""
-                },
-                {
-                  "key": "client_secret",
-                  "value": ""
-                },
-                {
-                  "key": "grant_type",
-                  "value": "authorization_code",
-                  "type": "text"
-                },
-                {
-                  "key": "",
-                  "value": "",
-                  "type": "text",
-                  "disabled": true
-                }
-              ]
-            },
-            "url": {
-              "raw": "{{baseUrl}}/oauth2/v3/access_token",
-              "host": ["{{baseUrl}}"],
-              "path": ["oauth2", "v3", "access_token"]
-            },
-            "description": "Access token can be obtained either by using grand type of *authorization_code* and providing authorization *code*, *client_id* and *client_secret* or by providing *refresh_token* for grant type of *refresh_token*."
-          },
-          "response": []
-        },
-        {
-          "name": "Get access token",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "var jsonData = pm.response.json();",
-                  "pm.collectionVariables.set(\"accessToken\", jsonData.access_token);",
-                  "",
-                  "",
-                  "pm.test(\"Response status code is 200\", function () {",
-                  "    pm.expect(pm.response.code).to.equal(200);",
-                  "});",
-                  "",
-                  "",
-                  "pm.test(\"Response has the required fields\", function () {",
-                  "    const responseData = pm.response.json();",
-                  "",
-                  "    pm.expect(responseData).to.be.an('object');",
-                  "    pm.expect(responseData.access_token).to.exist;",
-                  "    pm.expect(responseData.scope).to.exist;",
-                  "    pm.expect(responseData.token_type).to.exist;",
-                  "    pm.expect(responseData.expires_in).to.exist;",
-                  "});",
-                  "",
-                  "",
-                  "pm.test(\"Access token is a non-empty string\", function () {",
-                  "    const responseData = pm.response.json();",
-                  "",
-                  "    pm.expect(responseData.access_token).to.exist.and.to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
-                  "});",
-                  "",
-                  "",
-                  "pm.test(\"Token type is a string\", function () {",
-                  "    const responseData = pm.response.json();",
-                  "",
-                  "    pm.expect(responseData.token_type).to.be.a('string');",
-                  "});",
-                  "",
-                  "",
-                  "pm.test(\"expires_in is a positive integer\", function () {",
-                  "    const responseData = pm.response.json();",
-                  "",
-                  "    pm.expect(responseData.expires_in).to.be.a('number');",
-                  "    pm.expect(responseData.expires_in).to.be.above(0);",
-                  "});",
-                  "",
-                  ""
-                ],
-                "type": "text/javascript",
-                "packages": {}
-              }
-            }
-          ],
-          "request": {
-            "auth": {
-              "type": "noauth"
-            },
-            "method": "POST",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
-              },
-              {
-                "key": "apiKey",
-                "value": "{{apiKeyOAuth2}}",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/x-www-form-urlencoded",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "urlencoded",
-              "urlencoded": [
-                {
-                  "key": "redirect_uri",
-                  "value": "https://client.example.org/callback",
-                  "disabled": true
-                },
-                {
-                  "key": "client_id",
-                  "value": ""
-                },
-                {
-                  "key": "client_secret",
-                  "value": ""
-                },
-                {
-                  "key": "refresh_token",
-                  "value": "{{refreshToken}}",
-                  "type": "text"
-                },
-                {
-                  "key": "grant_type",
-                  "value": "refresh_token",
-                  "type": "text"
-                },
-                {
-                  "key": "",
-                  "value": "",
-                  "type": "text",
-                  "disabled": true
-                }
-              ]
-            },
-            "url": {
-              "raw": "{{baseUrl}}/oauth2/v3/access_token",
-              "host": ["{{baseUrl}}"],
-              "path": ["oauth2", "v3", "access_token"]
-            },
-            "description": "Access token can be obtained either by using grand type of *authorization_code* and providing authorization *code*, *client_id* and *client_secret* or by providing *refresh_token* for grant type of *refresh_token*."
-          },
-          "response": []
-        }
-      ],
-      "description": "Documentation [https://github.com/komercka/adaa-client/wiki/03-Application-Registration-OAuth2](https://github.com/komercka/adaa-client/wiki/03-Application-Registration-OAuth2)"
-    },
-    {
-      "name": "accounts",
-      "item": [
-        {
-          "name": "Account identification number",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "var jsonData = JSON.parse(responseBody);",
-                  "pm.collectionVariables.set(\"accountId\", jsonData[0].accountId);",
-                  "",
-                  "",
-                  "pm.test(\"Response status code is 200\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "",
-                  "pm.test(\"Response is an array with at least one element\", function () {",
-                  "    const responseData = pm.response.json();",
-                  "",
-                  "    pm.expect(responseData).to.be.an('array').that.is.not.empty;",
-                  "});",
-                  "",
-                  "",
-                  "pm.test(\"Each element in the response array has the required fields\", function () {",
-                  "    const responseData = pm.response.json();",
-                  "",
-                  "    pm.expect(responseData).to.be.an('array').that.is.not.empty;",
-                  "",
-                  "    responseData.forEach(function (element) {",
-                  "        pm.expect(element).to.have.property('accountId').that.is.a('string');",
-                  "        pm.expect(element).to.have.property('iban').that.is.a('string');",
-                  "        pm.expect(element).to.have.property('currency').that.is.a('string');",
-                  "    });",
-                  "});",
-                  "",
-                  "",
-                  "pm.test(\"accountId is a non-empty string\", function () {",
-                  "    const responseData = pm.response.json();",
-                  "",
-                  "    pm.expect(responseData).to.be.an('array');",
-                  "    pm.expect(responseData).to.have.lengthOf.at.least(1, \"Array should not be empty\");",
-                  "",
-                  "    responseData.forEach(function (item) {",
-                  "        pm.expect(item.accountId).to.be.a('string').and.to.have.lengthOf.at.least(1, \"Value should not be empty\");",
-                  "    });",
-                  "});",
-                  "",
-                  "",
-                  "pm.test(\"IBAN should be a non-empty string\", function () {",
-                  "    const responseData = pm.response.json();",
-                  "",
-                  "    pm.expect(responseData).to.be.an('array');",
-                  "",
-                  "    responseData.forEach(function (account) {",
-                  "        pm.expect(account).to.be.an('object');",
-                  "        pm.expect(account.iban).to.be.a('string').and.to.have.lengthOf.at.least(1);",
-                  "    });",
-                  "});",
-                  "",
-                  ""
-                ],
-                "type": "text/javascript",
-                "packages": {}
-              }
-            }
-          ],
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          },
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{accessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "GET",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
-              },
-              {
-                "key": "apiKey",
-                "value": "{{apiKeyAdaa}}",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "graphql",
-              "graphql": {
-                "query": "",
-                "variables": ""
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/adaa/v2/accounts",
-              "host": ["{{baseUrl}}"],
-              "path": ["adaa", "v2", "accounts"]
-            },
-            "description": "Returns unique ID for IBAN, which will be used as a parameter called `accountId`.\n"
-          },
-          "response": []
-        },
-        {
-          "name": "Actual balance",
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{accessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "GET",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
-              },
-              {
-                "key": "apiKey",
-                "value": "{{apiKeyAdaa}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/balances",
-              "host": ["{{baseUrl}}"],
-              "path": ["adaa", "v2", "accounts", ":accountId", "balances"],
-              "variable": [
-                {
-                  "key": "accountId",
-                  "value": "{{accountId}}"
-                }
-              ]
-            },
-            "description": "Returns the current account balance of the client’s account."
-          },
-          "response": []
-        },
-        {
-          "name": "Transaction history",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [""],
-                "type": "text/javascript",
-                "packages": {}
-              }
-            }
-          ],
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{accessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "GET",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
-              },
-              {
-                "key": "apiKey",
-                "value": "{{apiKeyAdaa}}",
-                "type": "text"
-              },
-              {
-                "key": "",
-                "value": "",
-                "type": "text",
-                "disabled": true
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/transactions?fromDate=2023-01-30&toDate=2023-04-14&size=100&page=0",
-              "host": ["{{baseUrl}}"],
-              "path": ["adaa", "v2", "accounts", ":accountId", "transactions"],
-              "query": [
-                {
-                  "key": "fromDate",
-                  "value": "2023-01-30",
-                  "description": "Start date of returned transaction history (YYYY-MM-DD)."
-                },
-                {
-                  "key": "toDate",
-                  "value": "2023-04-14",
-                  "description": "End date of returned transaction history (YYYY-MM-DD)."
-                },
-                {
-                  "key": "size",
-                  "value": "100",
-                  "description": "Number of transactions per page. Default value is 10 transactions per page."
-                },
-                {
-                  "key": "page",
-                  "value": "0"
-                }
-              ],
-              "variable": [
-                {
-                  "key": "accountId",
-                  "value": "{{accountId}}"
-                }
-              ]
-            },
-            "description": "Returns transaction history based on input parameters. Sorting is based on transaction date, from older to newer transactions."
-          },
-          "response": []
-        }
-      ]
-    },
-    {
-      "name": "event-subscriptions",
-      "item": [
-        {
-          "name": "{subscription Id}",
-          "item": [
-            {
-              "name": "Get subscription information",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "GET",
-                "header": [
-                  {
-                    "key": "x-correlation-id",
-                    "value": "{{v4uuid}}",
-                    "description": "(Required) Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved."
-                  },
-                  {
-                    "key": "apiKey",
-                    "value": "{{apiKeyAdaa}}",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/transactions/event-subscriptions/:subscriptionId",
-                  "host": ["{{baseUrl}}"],
-                  "path": [
-                    "adaa",
-                    "v2",
-                    "accounts",
-                    ":accountId",
-                    "transactions",
-                    "event-subscriptions",
-                    ":subscriptionId"
-                  ],
-                  "variable": [
-                    {
-                      "key": "accountId",
-                      "value": "{{accountId}}",
-                      "description": "(Required) IBAN represented as unique ID, which is returned from resource account-ids."
-                    },
-                    {
-                      "key": "subscriptionId",
-                      "value": "11ba81e1-412e-4699-886a-d2268a7cb3f6",
-                      "description": "(Required) Subscription ID. Format: GUID 128-bit: 8-4-4-4-12"
-                    }
-                  ]
-                },
-                "description": "Get subscription information"
-              },
-              "response": []
-            },
-            {
-              "name": "Register subscription information",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "x-correlation-id",
-                    "value": "{{v4uuid}}",
-                    "description": "(Required) Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved."
-                  },
-                  {
-                    "key": "apiKey",
-                    "value": "{{apiKeyAdaa}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"eventApiUrl\": \"https://company.org/event-api/v1\",\n  \"eventApiKey\": \"Q1oxMzAxMDAwOTAxMTQ3NzcxODAwMjI3OkNaSw\"\n}"
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/transactions/event-subscriptions",
-                  "host": ["{{baseUrl}}"],
-                  "path": [
-                    "adaa",
-                    "v2",
-                    "accounts",
-                    ":accountId",
-                    "transactions",
-                    "event-subscriptions"
-                  ],
-                  "variable": [
-                    {
-                      "key": "accountId",
-                      "value": "{{accountId}}",
-                      "description": "(Required) IBAN represented as unique ID, which is returned from resource account-ids."
-                    }
-                  ]
-                },
-                "description": "Get subscription information"
-              },
-              "response": []
-            },
-            {
-              "name": "Unsubscribe from receiving asynchronous events",
-              "request": {
-                "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{accessToken}}",
-                      "type": "string"
-                    }
-                  ]
-                },
-                "method": "DELETE",
-                "header": [
-                  {
-                    "key": "x-correlation-id",
-                    "value": "<string>",
-                    "description": "(Required) Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved."
-                  },
-                  {
-                    "key": "apiKey",
-                    "value": "{{apiKeyAdaa}}",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/transactions/event-subscriptions/:subscriptionId",
-                  "host": ["{{baseUrl}}"],
-                  "path": [
-                    "adaa",
-                    "v2",
-                    "accounts",
-                    ":accountId",
-                    "transactions",
-                    "event-subscriptions",
-                    ":subscriptionId"
-                  ],
-                  "variable": [
-                    {
-                      "key": "accountId",
-                      "value": ""
-                    },
-                    {
-                      "key": "subscriptionId",
-                      "value": "{2Df1Ff30-D320-DEda-1fe0-fb51F0AF3Af6}",
-                      "description": "(Required) Subscription ID. Format: GUID 128-bit: 8-4-4-4-12"
-                    }
-                  ]
-                },
-                "description": "Unsubscribe from receiving asynchronous events"
-              },
-              "response": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "statements",
-      "item": [
-        {
-          "name": "Statements",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "var jsonData = JSON.parse(responseBody);",
-                  "pm.collectionVariables.set(\"statementId\", jsonData[0].statementId);"
-                ],
-                "type": "text/javascript",
-                "packages": {}
-              }
-            }
-          ],
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{accessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "GET",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "type": "text"
-              },
-              {
-                "key": "apiKey",
-                "value": "{{apiKeyAdaa}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/statements?dateFrom=2023-01-30T15:42:30.000Z",
-              "host": ["{{baseUrl}}"],
-              "path": ["adaa", "v2", "accounts", ":accountId", "statements"],
-              "query": [
-                {
-                  "key": "toDate",
-                  "value": "2021-05-31",
-                  "disabled": true
-                },
-                {
-                  "key": "page",
-                  "value": "0",
-                  "disabled": true
-                },
-                {
-                  "key": "size",
-                  "value": "20",
-                  "disabled": true
-                },
-                {
-                  "key": "dateFrom",
-                  "value": "2023-01-30T15:42:30.000Z"
-                }
-              ],
-              "variable": [
-                {
-                  "key": "accountId",
-                  "value": "{{accountId}}"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Download statements",
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{accessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "GET",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "type": "text"
-              },
-              {
-                "key": "apiKey",
-                "value": "{{apiKeyAdaa}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/statements/:idStatements",
-              "host": ["{{baseUrl}}"],
-              "path": [
-                "adaa",
-                "v2",
-                "accounts",
-                ":accountId",
-                "statements",
-                ":idStatements"
-              ],
-              "query": [
-                {
-                  "key": "dateFrom",
-                  "value": "2021-03-30T15:42:30.000Z",
-                  "disabled": true
-                }
-              ],
-              "variable": [
-                {
-                  "key": "accountId",
-                  "value": "{{accountId}}"
-                },
-                {
-                  "key": "idStatements",
-                  "value": "{{statementId}}"
-                }
-              ]
-            }
-          },
-          "response": []
-        }
-      ]
-    },
-    {
-      "name": "Card details",
-      "item": [
-        {
-          "name": "Cards",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [""],
-                "type": "text/javascript"
-              }
-            }
-          ],
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{accessToken}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "GET",
-            "header": [
-              {
-                "key": "x-correlation-id",
-                "value": "{{v4uuid}}",
-                "description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
-              },
-              {
-                "key": "x-api-key",
-                "value": "Bearer {{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "{{accountId}}",
-                "value": "",
-                "type": "text",
-                "disabled": true
-              }
-            ],
-            "url": {
-              "raw": "https://api.kb.cz/directapi/cardda/v1/cards/:accountId",
-              "protocol": "https",
-              "host": ["api", "kb", "cz"],
-              "path": ["directapi", "cardda", "v1", "cards", ":accountId"],
-              "variable": [
-                {
-                  "key": "accountId",
-                  "value": "{{accountId}}"
-                }
-              ]
-            },
-            "description": "Returns transaction history based on input parameters. Sorting is based on transaction date, from older to newer transactions."
-          },
-          "response": []
-        }
-      ]
-    }
-  ],
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "type": "text/javascript",
-        "exec": [
-          "var uuid = require('uuid');",
-          "pm.collectionVariables.set(\"v4uuid\", uuid.v4());"
-        ]
-      }
-    },
-    {
-      "listen": "test",
-      "script": {
-        "type": "text/javascript",
-        "exec": [""]
-      }
-    }
-  ],
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "https://api-gateway.kb.cz"
-    },
-    {
-      "key": "v4uuid",
-      "value": ""
-    },
-    {
-      "key": "accessToken",
-      "value": ""
-    },
-    {
-      "key": "accountId",
-      "value": ""
-    },
-    {
-      "key": "refreshToken",
-      "value": ""
-    },
-    {
-      "key": "statementId",
-      "value": ""
-    },
-    {
-      "key": "apiKeyClientIdentity",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "apiKeyOAuth2",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "apiKeyAdaa",
-      "value": "",
-      "type": "string"
-    }
-  ]
+	"info": {
+		"_postman_id": "9cefda65-54b0-41b5-a00d-7912f1e82cdf",
+		"name": "KB API - Production - API Business suite",
+		"description": "More info about service [API Business suite | Komerční banka (kb.cz)](https://www.kb.cz/cs/kbapi/sluzby-kb-api/api-business-suite)\n\nGeneral info [www.kb.cz/api](http://www.kb.cz/api)\n\nDocumentation - [https://github.com/komercka/adaa-client/wiki](https://github.com/komercka/adaa-client/wiki)\n\n## 🔖 **How to use this template**\n\n#### **Step 1: Send requests**\n\nRESTful APIs allow you to perform CRUD operations using the POST, GET, PUT, and DELETE HTTP methods.\n\nThis collection contains each of these request types. Open each request and click \"Send\" to see what happens.\n\n#### **Step 2: Update the variable**\n\nVariables enable you to store and reuse values in Postman.\n\nWe have created a variables called\n\n- `apiKeyClientIdentity`, API: Client Registration Sandbox\n    \n- `apiKeyOAuth2`, API: Oauth2 Sandbox\n    \n- `apiKeyAdaa`, API: Account direct access Sandbox\n    \n\nReplace it with your apiKey from API Portal at [https://developers.kb.cz](https://developers.kb.cz).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "5672540"
+	},
+	"item": [
+		{
+			"name": "software statements",
+			"item": [
+				{
+					"name": "API to register new software v3",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
+							},
+							{
+								"key": "apiKey",
+								"value": "{{apiKeyClientIdentity}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"softwareName\": \"Moje aplikace\",\n    \"softwareNameEn\": \"My app\",\n    \"softwareId\": \"f64bf2e447e545228c78e07b091a82ee\",\n    \"softwareVersion\": \"1.0\",\n    \"softwareUri\": \"https://kb.cz\",\n    \"redirectUris\": [\n        \"https://client.example.org/callback\",\n        \"https://client.example.org/callback-backup\"\n    ],\n    \"tokenEndpointAuthMethod\": \"client_secret_post\",\n    \"grantTypes\": [\n        \"authorization_code\",\n        \"refresh_token\"\n    ],\n    \"responseTypes\": [\n        \"code\"\n    ],\n    \"registrationBackUri\": \"https://client.example.org/backuri\",\n    \"contacts\": [\n        \"email: email@domain.com\"\n    ],\n    \"logoUri\": \"https://example.org/logo.png\",\n    \"tosUri\": \"https://client.example.org/tos\",\n    \"policyUri\": \"https://client.example.org/policy\"\n}"
+						},
+						"url": {
+							"raw": "https://client-registration.api-gateway.kb.cz/v3/software-statements",
+							"protocol": "https",
+							"host": [
+								"client-registration",
+								"api-gateway",
+								"kb",
+								"cz"
+							],
+							"path": [
+								"v3",
+								"software-statements"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Documentation [https://github.com/komercka/adaa-client/wiki/02-Software-Statements](https://github.com/komercka/adaa-client/wiki/02-Software-Statements)"
+		},
+		{
+			"name": "oauth2",
+			"item": [
+				{
+					"name": "Register OAuth2 client",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/client-registration-ui/v2/saml/register?registrationRequest=ewogICAgImNsaWVudE5hbWUiOiAiRXhhbXBsZUNsaWVudCIsCiAgICAiY2xpZW50TmFtZUVuIjogIkV4YW1wbGVDbGllbnQiLAogICAgImFwcGxpY2F0aW9uVHlwZSI6ICJ3ZWIiLAogICAgInJlZGlyZWN0VXJpcyI6IFsiaHR0cHM6Ly9jbGllbnQuZXhhbXBsZS5vcmcvY2FsbGJhY2siXSwKICAgICJzY29wZSI6IFsiYWRhYSJdLAogICAgImVuY3J5cHRpb25BbGciOiAiQUVTLTI1NiIsCiAgICAiZW5jcnlwdGlvbktleSI6ICJNbk0xZGpoNUwwSS9SU2hJSzAxaVVXVlVhRmR0V25FemREWjNPWG9rUXlZPSIsCiAgICAic29mdHdhcmVTdGF0ZW1lbnQiOiAiZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUpMYjIxbGNzU05ic090SUVKaGJtdGhJRlJGVTFRaUxDSnBZWFFpT2pFMk5EazBNRFk0TmpFc0ltVjRjQ0k2TVRZMk5URXpNVFkyTVN3aWRtVnVaRzl5VG1GdFpTSTZJa1Y0WVcxd2JHVlBjbWRoYm1sNllYUnBiMjRpTENKMlpXNWtiM0pTWldkcGMzUnlZWFJwYjI1T2RXMWlaWElpT2lJeE1qTTBOVFlpTENKemIyWjBkMkZ5WlU1aGJXVWlPaUpGZUdGdGNHeGxRMnhwWlc1MElpd2ljMjltZEhkaGNtVk9ZVzFsUlc0aU9pSkZlR0Z0Y0d4bFEyeHBaVzUwSWl3aWMyOW1kSGRoY21WSlpDSTZJbUk0TlRkbU1UYzFORFpoTURRek9EaGlNbUprTW1Zd01EbGlOVEEwT1RobElpd2ljMjltZEhkaGNtVldaWEp6YVc5dUlqb2lNUzR3SWl3aWMyOW1kSGRoY21WVmNta2lPaUpvZEhSd2N6b3ZMMk5zYVdWdWRDNWxlR0Z0Y0d4bExtOXlaeUlzSW5KbFpHbHlaV04wVlhKcGN5STZXeUpvZEhSd2N6b3ZMMk5zYVdWdWRDNWxlR0Z0Y0d4bExtOXlaeTlqWVd4c1ltRmpheUlzSW1oMGRIQnpPaTh2WTJ4cFpXNTBMbVY0WVcxd2JHVXViM0puTDJOaGJHeGlZV05yTFdKaFkydDFjQ0pkTENKMGIydGxia1Z1WkhCdmFXNTBRWFYwYUUxbGRHaHZaQ0k2SW1Oc2FXVnVkRjl6WldOeVpYUmZZbUZ6YVdNaUxDSm5jbUZ1ZEZSNWNHVnpJanBiSW1GMWRHaHZjbWw2WVhScGIyNWZZMjlrWlNJc0luSmxabkpsYzJoZmRHOXJaVzRpWFN3aWNtVnpjRzl1YzJWVWVYQmxjeUk2V3lKamIyUmxJbDBzSW5KbFoybHpkSEpoZEdsdmJrSmhZMnRWY21raU9pSm9kSFJ3Y3pvdkwyTnNhV1Z1ZEM1bGVHRnRjR3hsTG05eVp5OWlZV05yZFhKcElpd2lZMjl1ZEdGamRITWlPbHNpWlcxaGFXdzZJR1Y0WVcxd2JHVkFaWGhoYlhCc1pTNWpiMjBpWFN3aWJHOW5iMVZ5YVNJNkltaDBkSEJ6T2k4dlkyeHBaVzUwTG1WNFlXMXdiR1V1YjNKbkwyeHZaMjh1Y0c1bklpd2lkRzl6VlhKcElqb2lhSFIwY0hNNkx5OWpiR2xsYm5RdVpYaGhiWEJzWlM1dmNtY3ZkRzl6SWl3aWNHOXNhV041VlhKcElqb2lhSFIwY0hNNkx5OWpiR2xsYm5RdVpYaGhiWEJzWlM1dmNtY3ZjRzlzYVdONUluMC5rUjN3RVhVaXZUaU4zdTdTYmpIU1ZWTTRpblFydm5DS3Z4WHRVdG5GSHM5NS1IRUlBWEVqeG9sYlpVaTZPeF9EWlNwTWZkMXJ2QUJXWGhrYzlienBqSkRVVnNPcTlZZERuV290am5RU3ItVmhKaUFEVkQ3cjdOUGhORWJPLUhvYkdteWVKMW9waDdaalJFMzFwUFBKbC1feHVWazh4VFhKN1RzS21CSXJmcFhOVHBTZnQwbjBQMno1UVN5ZDJEZGRBMlJVVjBxUGZlRTBUQTd0SEszQzhqTEZwUmR2ZXVRelQyQlNLZFZ2VzZ5YzIyVGtCS1NyNWJEQ0RRSHJOal9zbEp1QTJhajkxdFpuZzVLYU44WGxXX0Z0cG5saFRXMUxNb0hpSHVOdU9DUW1OZFp0dnA2QTBkTnFfU2xwSGFZY003NXhFN0pNbUdyME9jeTJsdnktT3ciCn0=&state=client123",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"client-registration-ui",
+								"v2",
+								"saml",
+								"register"
+							],
+							"query": [
+								{
+									"key": "registrationRequest",
+									"value": "ewogICAgImNsaWVudE5hbWUiOiAiRXhhbXBsZUNsaWVudCIsCiAgICAiY2xpZW50TmFtZUVuIjogIkV4YW1wbGVDbGllbnQiLAogICAgImFwcGxpY2F0aW9uVHlwZSI6ICJ3ZWIiLAogICAgInJlZGlyZWN0VXJpcyI6IFsiaHR0cHM6Ly9jbGllbnQuZXhhbXBsZS5vcmcvY2FsbGJhY2siXSwKICAgICJzY29wZSI6IFsiYWRhYSJdLAogICAgImVuY3J5cHRpb25BbGciOiAiQUVTLTI1NiIsCiAgICAiZW5jcnlwdGlvbktleSI6ICJNbk0xZGpoNUwwSS9SU2hJSzAxaVVXVlVhRmR0V25FemREWjNPWG9rUXlZPSIsCiAgICAic29mdHdhcmVTdGF0ZW1lbnQiOiAiZXlKaGJHY2lPaUpTVXpJMU5pSjkuZXlKcGMzTWlPaUpMYjIxbGNzU05ic090SUVKaGJtdGhJRlJGVTFRaUxDSnBZWFFpT2pFMk5EazBNRFk0TmpFc0ltVjRjQ0k2TVRZMk5URXpNVFkyTVN3aWRtVnVaRzl5VG1GdFpTSTZJa1Y0WVcxd2JHVlBjbWRoYm1sNllYUnBiMjRpTENKMlpXNWtiM0pTWldkcGMzUnlZWFJwYjI1T2RXMWlaWElpT2lJeE1qTTBOVFlpTENKemIyWjBkMkZ5WlU1aGJXVWlPaUpGZUdGdGNHeGxRMnhwWlc1MElpd2ljMjltZEhkaGNtVk9ZVzFsUlc0aU9pSkZlR0Z0Y0d4bFEyeHBaVzUwSWl3aWMyOW1kSGRoY21WSlpDSTZJbUk0TlRkbU1UYzFORFpoTURRek9EaGlNbUprTW1Zd01EbGlOVEEwT1RobElpd2ljMjltZEhkaGNtVldaWEp6YVc5dUlqb2lNUzR3SWl3aWMyOW1kSGRoY21WVmNta2lPaUpvZEhSd2N6b3ZMMk5zYVdWdWRDNWxlR0Z0Y0d4bExtOXlaeUlzSW5KbFpHbHlaV04wVlhKcGN5STZXeUpvZEhSd2N6b3ZMMk5zYVdWdWRDNWxlR0Z0Y0d4bExtOXlaeTlqWVd4c1ltRmpheUlzSW1oMGRIQnpPaTh2WTJ4cFpXNTBMbVY0WVcxd2JHVXViM0puTDJOaGJHeGlZV05yTFdKaFkydDFjQ0pkTENKMGIydGxia1Z1WkhCdmFXNTBRWFYwYUUxbGRHaHZaQ0k2SW1Oc2FXVnVkRjl6WldOeVpYUmZZbUZ6YVdNaUxDSm5jbUZ1ZEZSNWNHVnpJanBiSW1GMWRHaHZjbWw2WVhScGIyNWZZMjlrWlNJc0luSmxabkpsYzJoZmRHOXJaVzRpWFN3aWNtVnpjRzl1YzJWVWVYQmxjeUk2V3lKamIyUmxJbDBzSW5KbFoybHpkSEpoZEdsdmJrSmhZMnRWY21raU9pSm9kSFJ3Y3pvdkwyTnNhV1Z1ZEM1bGVHRnRjR3hsTG05eVp5OWlZV05yZFhKcElpd2lZMjl1ZEdGamRITWlPbHNpWlcxaGFXdzZJR1Y0WVcxd2JHVkFaWGhoYlhCc1pTNWpiMjBpWFN3aWJHOW5iMVZ5YVNJNkltaDBkSEJ6T2k4dlkyeHBaVzUwTG1WNFlXMXdiR1V1YjNKbkwyeHZaMjh1Y0c1bklpd2lkRzl6VlhKcElqb2lhSFIwY0hNNkx5OWpiR2xsYm5RdVpYaGhiWEJzWlM1dmNtY3ZkRzl6SWl3aWNHOXNhV041VlhKcElqb2lhSFIwY0hNNkx5OWpiR2xsYm5RdVpYaGhiWEJzWlM1dmNtY3ZjRzlzYVdONUluMC5rUjN3RVhVaXZUaU4zdTdTYmpIU1ZWTTRpblFydm5DS3Z4WHRVdG5GSHM5NS1IRUlBWEVqeG9sYlpVaTZPeF9EWlNwTWZkMXJ2QUJXWGhrYzlienBqSkRVVnNPcTlZZERuV290am5RU3ItVmhKaUFEVkQ3cjdOUGhORWJPLUhvYkdteWVKMW9waDdaalJFMzFwUFBKbC1feHVWazh4VFhKN1RzS21CSXJmcFhOVHBTZnQwbjBQMno1UVN5ZDJEZGRBMlJVVjBxUGZlRTBUQTd0SEszQzhqTEZwUmR2ZXVRelQyQlNLZFZ2VzZ5YzIyVGtCS1NyNWJEQ0RRSHJOal9zbEp1QTJhajkxdFpuZzVLYU44WGxXX0Z0cG5saFRXMUxNb0hpSHVOdU9DUW1OZFp0dnA2QTBkTnFfU2xwSGFZY003NXhFN0pNbUdyME9jeTJsdnktT3ciCn0="
+								},
+								{
+									"key": "state",
+									"value": "client123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get authorization code",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://login.kb.cz/autfe/ssologin?response_type=code&client_id=Nejlepsiprodukt-4176&redirect_uri=https://client.example.org/callback&scope=adaa%20card_data&state=client123",
+							"protocol": "https",
+							"host": [
+								"login",
+								"kb",
+								"cz"
+							],
+							"path": [
+								"autfe",
+								"ssologin"
+							],
+							"query": [
+								{
+									"key": "response_type",
+									"value": "code"
+								},
+								{
+									"key": "client_id",
+									"value": "Nejlepsiprodukt-4176"
+								},
+								{
+									"key": "redirect_uri",
+									"value": "https://client.example.org/callback"
+								},
+								{
+									"key": "scope",
+									"value": "adaa%20card_data"
+								},
+								{
+									"key": "state",
+									"value": "client123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get refresh token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"accessToken\", jsonData.access_token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
+							},
+							{
+								"key": "apiKey",
+								"value": "{{apiKeyOAuth2}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "redirect_uri",
+									"value": ""
+								},
+								{
+									"key": "code",
+									"value": ""
+								},
+								{
+									"key": "client_id",
+									"value": ""
+								},
+								{
+									"key": "client_secret",
+									"value": ""
+								},
+								{
+									"key": "grant_type",
+									"value": "authorization_code",
+									"type": "text"
+								},
+								{
+									"key": "",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/oauth2/v3/access_token",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"oauth2",
+								"v3",
+								"access_token"
+							]
+						},
+						"description": "Access token can be obtained either by using grand type of *authorization_code* and providing authorization *code*, *client_id* and *client_secret* or by providing *refresh_token* for grant type of *refresh_token*."
+					},
+					"response": []
+				},
+				{
+					"name": "Get access token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.collectionVariables.set(\"accessToken\", jsonData.access_token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
+							},
+							{
+								"key": "apiKey",
+								"value": "{{apiKeyOAuth2}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "redirect_uri",
+									"value": "https://client.example.org/callback",
+									"disabled": true
+								},
+								{
+									"key": "client_id",
+									"value": ""
+								},
+								{
+									"key": "client_secret",
+									"value": ""
+								},
+								{
+									"key": "refresh_token",
+									"value": "{{refreshToken}}",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "refresh_token",
+									"type": "text"
+								},
+								{
+									"key": "",
+									"value": "",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/oauth2/v3/access_token",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"oauth2",
+								"v3",
+								"access_token"
+							]
+						},
+						"description": "Access token can be obtained either by using grand type of *authorization_code* and providing authorization *code*, *client_id* and *client_secret* or by providing *refresh_token* for grant type of *refresh_token*."
+					},
+					"response": []
+				}
+			],
+			"description": "Documentation [https://github.com/komercka/adaa-client/wiki/03-Application-Registration-OAuth2](https://github.com/komercka/adaa-client/wiki/03-Application-Registration-OAuth2)"
+		},
+		{
+			"name": "accounts",
+			"item": [
+				{
+					"name": "Account identification number",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"accountId\", jsonData[0].accountId);",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
+							},
+							{
+								"key": "apiKey",
+								"value": "{{apiKeyAdaa}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/adaa/v2/accounts",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adaa",
+								"v2",
+								"accounts"
+							]
+						},
+						"description": "Returns unique ID for IBAN, which will be used as a parameter called `accountId`.\n"
+					},
+					"response": []
+				},
+				{
+					"name": "Actual balance",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
+							},
+							{
+								"key": "apiKey",
+								"value": "{{apiKeyAdaa}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/balances",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adaa",
+								"v2",
+								"accounts",
+								":accountId",
+								"balances"
+							],
+							"variable": [
+								{
+									"key": "accountId",
+									"value": "{{accountId}}"
+								}
+							]
+						},
+						"description": "Returns the current account balance of the client’s account."
+					},
+					"response": []
+				},
+				{
+					"name": "Transaction history",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
+							},
+							{
+								"key": "apiKey",
+								"value": "{{apiKeyAdaa}}",
+								"type": "text"
+							},
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/transactions?size=100&page=0&fromDateTime=2025-03-13T01:00:30.000Z&toDateTime=2025-03-15T01:00:30.000Z",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adaa",
+								"v2",
+								"accounts",
+								":accountId",
+								"transactions"
+							],
+							"query": [
+								{
+									"key": "fromDate",
+									"value": "2023-01-30",
+									"description": "Start date of returned transaction history (YYYY-MM-DD).",
+									"disabled": true
+								},
+								{
+									"key": "toDate",
+									"value": "2023-04-14",
+									"description": "End date of returned transaction history (YYYY-MM-DD).",
+									"disabled": true
+								},
+								{
+									"key": "size",
+									"value": "100",
+									"description": "Number of transactions per page. Default value is 10 transactions per page."
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "fromDateTime",
+									"value": "2025-03-13T01:00:30.000Z"
+								},
+								{
+									"key": "toDateTime",
+									"value": "2025-03-15T01:00:30.000Z"
+								}
+							],
+							"variable": [
+								{
+									"key": "accountId",
+									"value": ""
+								}
+							]
+						},
+						"description": "Returns transaction history based on input parameters. Sorting is based on transaction date, from older to newer transactions."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "event-subscriptions",
+			"item": [
+				{
+					"name": "{subscription Id}",
+					"item": [
+						{
+							"name": "Get subscription information",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "x-correlation-id",
+										"value": "{{v4uuid}}",
+										"description": "(Required) Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved."
+									},
+									{
+										"key": "apiKey",
+										"value": "{{apiKeyAdaa}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/transactions/event-subscriptions/:subscriptionId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adaa",
+										"v2",
+										"accounts",
+										":accountId",
+										"transactions",
+										"event-subscriptions",
+										":subscriptionId"
+									],
+									"variable": [
+										{
+											"key": "accountId",
+											"value": "{{accountId}}",
+											"description": "(Required) IBAN represented as unique ID, which is returned from resource account-ids."
+										},
+										{
+											"key": "subscriptionId",
+											"value": "11ba81e1-412e-4699-886a-d2268a7cb3f6",
+											"description": "(Required) Subscription ID. Format: GUID 128-bit: 8-4-4-4-12"
+										}
+									]
+								},
+								"description": "Get subscription information"
+							},
+							"response": []
+						},
+						{
+							"name": "Register subscription information",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "x-correlation-id",
+										"value": "{{v4uuid}}",
+										"description": "(Required) Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved."
+									},
+									{
+										"key": "apiKey",
+										"value": "{{apiKeyAdaa}}",
+										"type": "text"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"eventApiUrl\": \"https://company.org/event-api/v1\",\n  \"eventApiKey\": \"Q1oxMzAxMDAwOTAxMTQ3NzcxODAwMjI3OkNaSw\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/transactions/event-subscriptions",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adaa",
+										"v2",
+										"accounts",
+										":accountId",
+										"transactions",
+										"event-subscriptions"
+									],
+									"variable": [
+										{
+											"key": "accountId",
+											"value": "{{accountId}}",
+											"description": "(Required) IBAN represented as unique ID, which is returned from resource account-ids."
+										}
+									]
+								},
+								"description": "Get subscription information"
+							},
+							"response": []
+						},
+						{
+							"name": "Unsubscribe from receiving asynchronous events",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "x-correlation-id",
+										"value": "<string>",
+										"description": "(Required) Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved."
+									},
+									{
+										"key": "apiKey",
+										"value": "{{apiKeyAdaa}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/transactions/event-subscriptions/:subscriptionId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"adaa",
+										"v2",
+										"accounts",
+										":accountId",
+										"transactions",
+										"event-subscriptions",
+										":subscriptionId"
+									],
+									"variable": [
+										{
+											"key": "accountId",
+											"value": ""
+										},
+										{
+											"key": "subscriptionId",
+											"value": "{2Df1Ff30-D320-DEda-1fe0-fb51F0AF3Af6}",
+											"description": "(Required) Subscription ID. Format: GUID 128-bit: 8-4-4-4-12"
+										}
+									]
+								},
+								"description": "Unsubscribe from receiving asynchronous events"
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "statements",
+			"item": [
+				{
+					"name": "Statements",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"statementId\", jsonData[0].statementId);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"type": "text"
+							},
+							{
+								"key": "apiKey",
+								"value": "{{apiKeyAdaa}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/statements?dateFrom=2023-01-30T15:42:30.000Z",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adaa",
+								"v2",
+								"accounts",
+								":accountId",
+								"statements"
+							],
+							"query": [
+								{
+									"key": "toDate",
+									"value": "2021-05-31",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "0",
+									"disabled": true
+								},
+								{
+									"key": "size",
+									"value": "20",
+									"disabled": true
+								},
+								{
+									"key": "dateFrom",
+									"value": "2023-01-30T15:42:30.000Z"
+								}
+							],
+							"variable": [
+								{
+									"key": "accountId",
+									"value": "{{accountId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Download statements",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"type": "text"
+							},
+							{
+								"key": "apiKey",
+								"value": "{{apiKeyAdaa}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/adaa/v2/accounts/:accountId/statements/:idStatements",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"adaa",
+								"v2",
+								"accounts",
+								":accountId",
+								"statements",
+								":idStatements"
+							],
+							"query": [
+								{
+									"key": "dateFrom",
+									"value": "2021-03-30T15:42:30.000Z",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "accountId",
+									"value": "{{accountId}}"
+								},
+								{
+									"key": "idStatements",
+									"value": "{{statementId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Card details",
+			"item": [
+				{
+					"name": "Cards",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{accessToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-correlation-id",
+								"value": "{{v4uuid}}",
+								"description": "Correlation ID (GUID 128-bit: 8-4-4-4-12) is the generated unique identifier of the initial request, which stays the same through all the systems/application involved.\n\nThis value is automatically generated for every request. To use user-defined correlation ID, replace variable {{v4uuid}} with actual value."
+							},
+							{
+								"key": "x-api-key",
+								"value": "Bearer {{apiKey}}",
+								"type": "text"
+							},
+							{
+								"key": "{{accountId}}",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "https://api.kb.cz/directapi/cardda/v1/cards/:accountId",
+							"protocol": "https",
+							"host": [
+								"api",
+								"kb",
+								"cz"
+							],
+							"path": [
+								"directapi",
+								"cardda",
+								"v1",
+								"cards",
+								":accountId"
+							],
+							"variable": [
+								{
+									"key": "accountId",
+									"value": "{{accountId}}"
+								}
+							]
+						},
+						"description": "Returns transaction history based on input parameters. Sorting is based on transaction date, from older to newer transactions."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"var uuid = require('uuid');",
+					"pm.collectionVariables.set(\"v4uuid\", uuid.v4());"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://api-gateway.kb.cz"
+		},
+		{
+			"key": "v4uuid",
+			"value": ""
+		},
+		{
+			"key": "accessToken",
+			"value": ""
+		},
+		{
+			"key": "accountId",
+			"value": ""
+		},
+		{
+			"key": "refreshToken",
+			"value": ""
+		},
+		{
+			"key": "statementId",
+			"value": ""
+		},
+		{
+			"key": "apiKeyClientIdentity",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "apiKeyOAuth2",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "apiKeyAdaa",
+			"value": "",
+			"type": "string"
+		}
+	]
 }
